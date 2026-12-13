@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Panou Administrator";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="h3 mb-3">Panou Administrator</h1>
+            <p class="text-muted mb-2">
+                Această pagină este protejată prin <code>[Authorize(Roles = "Admin")]</code>.
+            </p>
+            <p class="mb-0">
+                Utilizator autentificat: <strong>@User.Identity?.Name</strong>
+            </p>
+        </div>
+    </div>
+</div>
