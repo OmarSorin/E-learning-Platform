@@ -1,0 +1,27 @@
+@model List<ELearningPlatform.Models.Course>
+@{
+    ViewData["Title"] = L["Cursurile mele"].Value;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="New">@L["Propune un curs"]</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        @L["Nu ai propus niciun curs încă. Apasă pe „Propune un curs” pentru a adăuga primul tău curs."]
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <partial name="_CourseInfo" model="course" />
+            </div>
+        }
+    </div>
+}

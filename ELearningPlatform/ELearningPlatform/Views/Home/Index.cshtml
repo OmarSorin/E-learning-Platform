@@ -18,6 +18,10 @@
     {
         <a class="btn btn-primary btn-lg" asp-controller="Admin" asp-action="Index">@L["Mergi la Panoul Admin"]</a>
     }
+    else if (User.IsInRole(SeedData.InstructorRole))
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Courses" asp-action="Index">@L["Mergi la Cursurile mele"]</a>
+    }
 </div>
 
 <div class="row g-4">

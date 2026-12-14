@@ -1,0 +1,41 @@
+@model ELearningPlatform.Models.Course
+@{
+    var badge = "bg-warning text-dark";
+    if (Model.Status == Course.StatusApproved)
+    {
+        badge = "bg-success";
+    }
+    else if (Model.Status == Course.StatusRejected)
+    {
+        badge = "bg-danger";
+    }
+
+    var shortDescription = Model.Description.Length > 140
+        ? Model.Description.Substring(0, 140) + "..."
+        : Model.Description;
+}
+
+<div class="card h-100 shadow-sm">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top course-card-img" />
+    }
+    <div class="card-body d-flex flex-column">
+        <div class="mb-2">
+            <span class="badge @badge">@L[Model.Status]</span>
+        </div>
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="text-muted small mb-2">
+            @if (Model.Category is not null)
+            {
+                <span>@L[Model.Category.Name]</span>
+                <span>&bull;</span>
+            }
+            <span>@L[Model.Level]</span>
+        </p>
+        <p class="card-text flex-grow-1">@shortDescription</p>
+        <p class="card-text mb-0">
+            <small class="text-muted">@L["Locuri disponibile: {0}", Model.AvailableSeats ?? 0]</small>
+        </p>
+    </div>
+</div>

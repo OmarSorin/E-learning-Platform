@@ -585,4 +585,85 @@
   <data name="Ești instructor. Poți crea cursuri." xml:space="preserve">
     <value>You are an instructor. You can create courses.</value>
   </data>
+  <data name="Categoria selectată nu este validă" xml:space="preserve">
+    <value>The selected category is not valid</value>
+  </data>
+  <data name="Nivelul selectat nu este valid" xml:space="preserve">
+    <value>The selected level is not valid</value>
+  </data>
+  <data name="Cursul a fost propus și trimis spre aprobare." xml:space="preserve">
+    <value>The course has been proposed and submitted for approval.</value>
+  </data>
+  <data name="Imaginea de prezentare este obligatorie" xml:space="preserve">
+    <value>Cover image is required</value>
+  </data>
+  <data name="Imaginea trebuie să fie în format .jpg, .jpeg, .png sau .webp" xml:space="preserve">
+    <value>The image must be in .jpg, .jpeg, .png, or .webp format</value>
+  </data>
+  <data name="Imaginea nu poate depăși 5 MB" xml:space="preserve">
+    <value>The image cannot exceed 5 MB</value>
+  </data>
+  <data name="Programare" xml:space="preserve">
+    <value>Programming</value>
+  </data>
+  <data name="Limbi străine" xml:space="preserve">
+    <value>Foreign languages</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Pregătire pentru examene" xml:space="preserve">
+    <value>Exam preparation</value>
+  </data>
+  <data name="Cursurile mele" xml:space="preserve">
+    <value>My courses</value>
+  </data>
+  <data name="Mergi la Cursurile mele" xml:space="preserve">
+    <value>Go to My courses</value>
+  </data>
+  <data name="Locuri disponibile: {0}" xml:space="preserve">
+    <value>Available seats: {0}</value>
+  </data>
+  <data name="Propune un curs" xml:space="preserve">
+    <value>Propose a course</value>
+  </data>
+  <data name="Nu ai propus niciun curs încă. Apasă pe „Propune un curs” pentru a adăuga primul tău curs." xml:space="preserve">
+    <value>You haven't proposed any courses yet. Click "Propose a course" to add your first course.</value>
+  </data>
+  <data name="Completează detaliile cursului. După trimitere, cursul va fi verificat de administrator înainte de publicare." xml:space="preserve">
+    <value>Fill in the course details. After submission, the course will be reviewed by an administrator before publishing.</value>
+  </data>
+  <data name="Titlul cursului" xml:space="preserve">
+    <value>Course title</value>
+  </data>
+  <data name="Categoria" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Selectați categoria" xml:space="preserve">
+    <value>Select a category</value>
+  </data>
+  <data name="Nivelul" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Selectați nivelul" xml:space="preserve">
+    <value>Select a level</value>
+  </data>
+  <data name="Numărul de locuri" xml:space="preserve">
+    <value>Number of seats</value>
+  </data>
+  <data name="Descrierea cursului" xml:space="preserve">
+    <value>Course description</value>
+  </data>
+  <data name="Imagine de prezentare" xml:space="preserve">
+    <value>Cover image</value>
+  </data>
+  <data name="Formate acceptate: .jpg, .jpeg, .png, .webp (maxim 5 MB)." xml:space="preserve">
+    <value>Accepted formats: .jpg, .jpeg, .png, .webp (maximum 5 MB).</value>
+  </data>
+  <data name="Propune cursul" xml:space="preserve">
+    <value>Submit course</value>
+  </data>
+  <data name="Numărul de locuri trebuie să fie un număr întreg" xml:space="preserve">
+    <value>Number of seats must be a whole number</value>
+  </data>
 </root>

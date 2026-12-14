@@ -68,6 +68,8 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// pentru fisierele incarcate la rulare in wwwroot/images
+app.UseStaticFiles();
 app.MapStaticAssets();
 
 app.MapControllerRoute(

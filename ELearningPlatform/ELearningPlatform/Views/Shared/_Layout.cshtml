@@ -32,6 +32,12 @@
                                 <a class="nav-link" asp-area="" asp-controller="InstructorRequests" asp-action="Index">@L["Devino instructor"]</a>
                             </li>
                         }
+                        @if (User.IsInRole(SeedData.InstructorRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Courses" asp-action="Index">@L["Cursurile mele"]</a>
+                            </li>
+                        }
                         @if (User.IsInRole(SeedData.AdminRole))
                         {
                             <li class="nav-item">

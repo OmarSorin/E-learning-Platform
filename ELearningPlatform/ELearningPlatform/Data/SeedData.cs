@@ -30,31 +30,64 @@ namespace ELearningPlatform.Data
                 }
             }
 
-            const string adminEmail = "admin@elearning.ro";
-            const string adminPassword = "Admin123!";
+            await SeedUserAsync(
+                userManager,
+                "admin@elearning.ro",
+                "Admin123!",
+                "Administrator Platforma",
+                [AdminRole]);
 
-            var adminUser = await userManager.FindByEmailAsync(adminEmail);
-            if (adminUser is null)
+            await SeedUserAsync(
+                userManager,
+                "instructor@elearning.ro",
+                "Instructor123!",
+                "Andrei Popescu",
+                [InstructorRole, StudentRole]);
+
+            if (!await context.Categories.AnyAsync())
             {
-                adminUser = new ApplicationUser
+                context.Categories.AddRange(
+                    new Category { Name = "Programare" },
+                    new Category { Name = "Limbi străine" },
+                    new Category { Name = "Design" },
+                    new Category { Name = "Pregătire pentru examene" }
+                );
+                await context.SaveChangesAsync();
+            }
+        }
+
+        private static async Task SeedUserAsync(
+            UserManager<ApplicationUser> userManager,
+            string email,
+            string password,
+            string fullName,
+            string[] roles)
+        {
+            var user = await userManager.FindByEmailAsync(email);
+            if (user is null)
+            {
+                user = new ApplicationUser
                 {
-                    UserName = adminEmail,
-                    Email = adminEmail,
-                    FullName = "Administrator Platforma",
+                    UserName = email,
+                    Email = email,
+                    FullName = fullName,
                     EmailConfirmed = true
                 };
 
-                var createResult = await userManager.CreateAsync(adminUser, adminPassword);
+                var createResult = await userManager.CreateAsync(user, password);
                 if (!createResult.Succeeded)
                 {
                     var errors = string.Join("; ", createResult.Errors.Select(e => e.Description));
-                    throw new InvalidOperationException($"Failed to seed admin user: {errors}");
+                    throw new InvalidOperationException($"Failed to seed user {email}: {errors}");
                 }
             }
 
-            if (!await userManager.IsInRoleAsync(adminUser, AdminRole))
+            foreach (var role in roles)
             {
-                await userManager.AddToRoleAsync(adminUser, AdminRole);
+                if (!await userManager.IsInRoleAsync(user, role))
+                {
+                    await userManager.AddToRoleAsync(user, role);
+                }
             }
         }
     }

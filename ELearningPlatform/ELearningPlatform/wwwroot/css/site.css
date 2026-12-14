@@ -34,3 +34,9 @@ html {
 .navbar-dark .nav-link:focus {
   color: rgba(255, 255, 255, 0.8);
 }
+
+.course-card-img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}

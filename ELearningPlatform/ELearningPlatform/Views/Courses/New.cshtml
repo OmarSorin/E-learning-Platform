@@ -1,0 +1,76 @@
+@model ELearningPlatform.Models.Course
+@{
+    ViewData["Title"] = L["Propune un curs"].Value;
+}
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+        <p class="text-muted">@L["Completează detaliile cursului. După trimitere, cursul va fi verificat de administrator înainte de publicare."]</p>
+
+        <form asp-action="New" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">@L["Titlul cursului"]</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">@L["Categoria"]</label>
+                <select asp-for="CategoryId" asp-items="Model.Categ" class="form-select">
+                    <option value="">@L["Selectați categoria"]</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Level" class="form-label">@L["Nivelul"]</label>
+                <select asp-for="Level" asp-items="Model.Levels" class="form-select">
+                    <option value="">@L["Selectați nivelul"]</option>
+                </select>
+                <span asp-validation-for="Level" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AvailableSeats" class="form-label">@L["Numărul de locuri"]</label>
+                <input asp-for="AvailableSeats"
+                       type="number"
+                       min="1"
+                       step="1"
+                       data-msg-min="@L["Numărul de locuri trebuie să fie mai mare decât 0"]"
+                       data-msg-step="@L["Numărul de locuri trebuie să fie un număr întreg"]"
+                       data-msg-number="@L["Numărul de locuri trebuie să fie un număr întreg"]"
+                       class="form-control" />
+                <span asp-validation-for="AvailableSeats" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">@L["Descrierea cursului"]</label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="imageFile" class="form-label">@L["Imagine de prezentare"]</label>
+                <input type="file"
+                       id="imageFile"
+                       name="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       data-val="true"
+                       data-val-required="@L["Imaginea de prezentare este obligatorie"]" />
+                <div class="form-text">@L["Formate acceptate: .jpg, .jpeg, .png, .webp (maxim 5 MB)."]</div>
+                @Html.ValidationMessage("imageFile", "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">@L["Propune cursul"]</button>
+            <a class="btn btn-outline-secondary ms-2" asp-action="Index">@L["Înapoi"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
