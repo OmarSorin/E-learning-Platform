@@ -35,6 +35,11 @@ html {
   color: rgba(255, 255, 255, 0.8);
 }
 
+.navbar .navbar-brand,
+.navbar .nav-link {
+  white-space: nowrap;
+}
+
 .course-card-img {
   height: 200px;
   width: 100%;

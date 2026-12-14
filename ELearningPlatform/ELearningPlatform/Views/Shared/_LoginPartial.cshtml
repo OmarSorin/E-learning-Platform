@@ -9,8 +9,8 @@
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
-<ul class="navbar-nav align-items-md-center">
-    <li class="nav-item me-md-2">
+<ul class="navbar-nav align-items-lg-center">
+    <li class="nav-item me-lg-2 mb-2 mb-lg-0">
         <form asp-controller="Language" asp-action="Change" asp-route-returnUrl="@returnUrl" method="post" class="btn-group btn-group-sm" role="group">
             <button type="submit" name="culture" value="ro" class="btn @(currentLanguage == "ro" ? "btn-light text-primary" : "btn-outline-light")">RO</button>
             <button type="submit" name="culture" value="en" class="btn @(currentLanguage == "en" ? "btn-light text-primary" : "btn-outline-light")">EN</button>
@@ -50,7 +50,7 @@ else
         <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">@L["Înregistrare"]</a>
     </li>
     <li class="nav-item">
-        <a class="btn btn-light btn-sm text-primary ms-md-2" asp-area="Identity" asp-page="/Account/Login">@L["Autentificare"]</a>
+        <a class="btn btn-light btn-sm text-primary ms-lg-2" asp-area="Identity" asp-page="/Account/Login">@L["Autentificare"]</a>
     </li>
 }
 </ul>
