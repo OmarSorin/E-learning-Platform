@@ -45,3 +45,16 @@ html {
   width: 100%;
   object-fit: cover;
 }
+
+.admin-course-thumb {
+  width: 72px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+.review-course-img {
+  max-height: 360px;
+  width: 100%;
+  object-fit: cover;
+}

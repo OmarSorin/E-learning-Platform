@@ -1,0 +1,100 @@
+@model List<ELearningPlatform.Models.Course>
+@{
+    ViewData["Title"] = L["Cursuri propuse"].Value;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-outline-secondary" asp-action="Index">@L["Înapoi la panou"]</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">@L["Nu există cursuri propuse."]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>@L["Curs"]</th>
+                    <th style="width: 210px">@L["Instructor"]</th>
+                    <th style="width: 90px">@L["Locuri"]</th>
+                    <th style="width: 130px">@L["Stare"]</th>
+                    <th>@L["Feedback"]</th>
+                    <th style="width: 130px">@L["Acțiuni"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var course in Model)
+                {
+                    var badge = "bg-warning text-dark";
+                    if (course.Status == Course.StatusApproved)
+                    {
+                        badge = "bg-success";
+                    }
+                    else if (course.Status == Course.StatusRejected)
+                    {
+                        badge = "bg-danger";
+                    }
+
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                @if (!string.IsNullOrEmpty(course.ImageUrl))
+                                {
+                                    <img src="@course.ImageUrl" alt="@course.Title" class="admin-course-thumb flex-shrink-0" />
+                                }
+                                <div>
+                                    <strong>@course.Title</strong><br />
+                                    <small class="text-muted">
+                                        @if (course.Category is not null)
+                                        {
+                                            @L[course.Category.Name]
+                                            <span>&bull;</span>
+                                        }
+                                        @L[course.Level]
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (course.Instructor is null)
+                            {
+                                <span class="text-muted">@L["Cont șters"]</span>
+                            }
+                            else
+                            {
+                                <strong>@course.Instructor.FullName</strong><br />
+                                <small class="text-muted">@course.Instructor.Email</small>
+                            }
+                        </td>
+                        <td>@(course.AvailableSeats ?? 0)</td>
+                        <td><span class="badge @badge">@L[course.Status]</span></td>
+                        <td class="text-break">
+                            @if (string.IsNullOrWhiteSpace(course.AdminFeedback))
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                            else
+                            {
+                                @course.AdminFeedback
+                            }
+                        </td>
+                        <td>
+                            @if (course.Status == Course.StatusPending)
+                            {
+                                <a class="btn btn-primary btn-sm" asp-action="ReviewCourse" asp-route-id="@course.Id">@L["Analizează"]</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-secondary btn-sm" asp-action="ReviewCourse" asp-route-id="@course.Id">@L["Detalii"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

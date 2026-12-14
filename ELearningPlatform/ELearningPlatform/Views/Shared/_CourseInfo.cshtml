@@ -37,5 +37,12 @@
         <p class="card-text mb-0">
             <small class="text-muted">@L["Locuri disponibile: {0}", Model.AvailableSeats ?? 0]</small>
         </p>
+        @if (!string.IsNullOrWhiteSpace(Model.AdminFeedback))
+        {
+            <div class="border-top pt-2 mt-2 small">
+                <strong>@L["Feedback administrator:"]</strong>
+                <div class="text-muted text-break" style="white-space: pre-line;">@Model.AdminFeedback</div>
+            </div>
+        }
     </div>
 </div>

@@ -1,0 +1,130 @@
+@model ELearningPlatform.Models.Course
+@{
+    ViewData["Title"] = L["Analiză curs"].Value;
+
+    var badge = "bg-warning text-dark";
+    if (Model.Status == Course.StatusApproved)
+    {
+        badge = "bg-success";
+    }
+    else if (Model.Status == Course.StatusRejected)
+    {
+        badge = "bg-danger";
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-outline-secondary" asp-action="Courses">@L["Înapoi la cursuri"]</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top review-course-img" />
+            }
+            <div class="card-body">
+                <div class="mb-2">
+                    <span class="badge @badge">@L[Model.Status]</span>
+                </div>
+                <h2 class="h4 mb-2">@Model.Title</h2>
+                <p class="text-muted mb-3">
+                    @if (Model.Category is not null)
+                    {
+                        <span>@L[Model.Category.Name]</span>
+                        <span>&bull;</span>
+                    }
+                    <span>@L[Model.Level]</span>
+                    <span>&bull;</span>
+                    <span>@L["Locuri disponibile: {0}", Model.AvailableSeats ?? 0]</span>
+                </p>
+
+                <p class="mb-3">
+                    <strong>@L["Instructor"]:</strong>
+                    @if (Model.Instructor is null)
+                    {
+                        <span class="text-muted">@L["Cont șters"]</span>
+                    }
+                    else
+                    {
+                        <span>@Model.Instructor.FullName (@Model.Instructor.Email)</span>
+                    }
+                </p>
+
+                <div class="mb-0">
+                    <strong>@L["Descrierea cursului"]:</strong>
+                    <p class="mt-1 mb-0" style="white-space: pre-line;">@Model.Description</p>
+                </div>
+
+                @if (Model.Status != Course.StatusPending && !string.IsNullOrWhiteSpace(Model.AdminFeedback))
+                {
+                    <div class="border-top pt-3 mt-3">
+                        <strong>@L["Feedback administrator:"]</strong>
+                        <p class="mt-1 mb-0" style="white-space: pre-line;">@Model.AdminFeedback</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (Model.Status == Course.StatusPending)
+        {
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">@L["Decizie administrator"]</h2>
+
+                    <form asp-action="ReviewCourse" asp-route-id="@Model.Id" method="post" id="reviewCourseForm">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label for="adminFeedback" class="form-label">@L["Feedback pentru instructor"]</label>
+                            <textarea id="adminFeedback"
+                                      name="adminFeedback"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="500"
+                                      data-val="true"
+                                      data-val-maxlength="@L["Feedback-ul nu poate avea mai mult de 500 de caractere"]"
+                                      data-val-maxlength-max="500">@(ViewBag.EnteredFeedback ?? Model.AdminFeedback)</textarea>
+                            <div class="form-text">@L["Opțional la aprobare, obligatoriu la respingere (maxim 500 de caractere)."]</div>
+                            @Html.ValidationMessage("adminFeedback", "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" name="decision" value="approve" class="btn btn-success">@L["Aprobă"]</button>
+                        <button type="submit" name="decision" value="reject" class="btn btn-danger ms-2">@L["Respinge"]</button>
+                        <a class="btn btn-outline-secondary ms-2" asp-action="Courses">@L["Înapoi"]</a>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            var form = $("#reviewCourseForm");
+            if (!form.length) return;
+
+            var clickedDecision = "";
+            form.find('button[name="decision"]').on("click", function () {
+                clickedDecision = $(this).val() || "";
+            });
+
+            var requiredRejectMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Mesajul de feedback este obligatoriu la respingerea cursului."].Value));
+
+            $.validator.addMethod("requiredonreject", function (value) {
+                if (clickedDecision !== "reject") {
+                    return true;
+                }
+                return $.trim(value).length > 0;
+            }, requiredRejectMessage);
+
+            $("#adminFeedback").rules("add", {
+                requiredonreject: true
+            });
+        });
+    </script>
+}

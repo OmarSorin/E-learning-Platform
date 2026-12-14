@@ -666,4 +666,67 @@
   <data name="Numărul de locuri trebuie să fie un număr întreg" xml:space="preserve">
     <value>Number of seats must be a whole number</value>
   </data>
+  <data name="Cursul a fost deja analizat." xml:space="preserve">
+    <value>This course has already been reviewed.</value>
+  </data>
+  <data name="Acțiunea selectată nu este validă." xml:space="preserve">
+    <value>The selected action is not valid.</value>
+  </data>
+  <data name="Mesajul de feedback este obligatoriu la respingerea cursului." xml:space="preserve">
+    <value>A feedback message is required when rejecting a course.</value>
+  </data>
+  <data name="Cursul „{0}” a fost aprobat." xml:space="preserve">
+    <value>The course "{0}" has been approved.</value>
+  </data>
+  <data name="Cursul „{0}” a fost respins." xml:space="preserve">
+    <value>The course "{0}" has been rejected.</value>
+  </data>
+  <data name="Cursuri propuse" xml:space="preserve">
+    <value>Proposed courses</value>
+  </data>
+  <data name="Cursuri în așteptare: {0}" xml:space="preserve">
+    <value>Pending courses: {0}</value>
+  </data>
+  <data name="Vezi cursurile" xml:space="preserve">
+    <value>View courses</value>
+  </data>
+  <data name="Nu există cursuri propuse." xml:space="preserve">
+    <value>There are no proposed courses.</value>
+  </data>
+  <data name="Curs" xml:space="preserve">
+    <value>Course</value>
+  </data>
+  <data name="Instructor" xml:space="preserve">
+    <value>Instructor</value>
+  </data>
+  <data name="Locuri" xml:space="preserve">
+    <value>Seats</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Analizează" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Detalii" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Analiză curs" xml:space="preserve">
+    <value>Course review</value>
+  </data>
+  <data name="Înapoi la cursuri" xml:space="preserve">
+    <value>Back to courses</value>
+  </data>
+  <data name="Feedback administrator:" xml:space="preserve">
+    <value>Admin feedback:</value>
+  </data>
+  <data name="Decizie administrator" xml:space="preserve">
+    <value>Administrator decision</value>
+  </data>
+  <data name="Feedback pentru instructor" xml:space="preserve">
+    <value>Feedback for instructor</value>
+  </data>
+  <data name="Opțional la aprobare, obligatoriu la respingere (maxim 500 de caractere)." xml:space="preserve">
+    <value>Optional when approving, required when rejecting (maximum 500 characters).</value>
+  </data>
 </root>
