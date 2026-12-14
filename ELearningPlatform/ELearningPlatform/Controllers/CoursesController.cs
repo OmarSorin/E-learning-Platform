@@ -47,6 +47,40 @@ namespace ELearningPlatform.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Show(int id)
+        {
+            var course = await db.Courses
+                .Include(c => c.Category)
+                .Include(c => c.Instructor)
+                .Include(c => c.Lessons.OrderBy(l => l.OrderNumber).ThenBy(l => l.Id))
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (course is null)
+            {
+                return NotFound();
+            }
+
+            var currentUserId = _userManager.GetUserId(User);
+            var isOwnerOrAdmin = (!string.IsNullOrEmpty(currentUserId) && course.InstructorId == currentUserId)
+                || User.IsInRole(SeedData.AdminRole);
+
+            // cursurile neaprobate pot fi vazute doar de instructorul cursului si de admin
+            if (course.Status != Course.StatusApproved && !isOwnerOrAdmin)
+            {
+                if (User.Identity?.IsAuthenticated == true)
+                {
+                    return Forbid();
+                }
+
+                return Challenge();
+            }
+
+            ViewBag.CanViewModeration = isOwnerOrAdmin;
+            return View(course);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> New()
         {
             var course = new Course();

@@ -15,7 +15,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">@ViewData["Title"]</h1>
-    <a class="btn btn-outline-secondary" asp-action="Courses">@L["Înapoi la cursuri"]</a>
+    <div>
+        <a class="btn btn-outline-primary me-2" asp-controller="Courses" asp-action="Show" asp-route-id="@Model.Id">@L["Pagina de prezentare"]</a>
+        <a class="btn btn-outline-secondary" asp-action="Courses">@L["Înapoi la cursuri"]</a>
+    </div>
 </div>
 
 <div class="row">

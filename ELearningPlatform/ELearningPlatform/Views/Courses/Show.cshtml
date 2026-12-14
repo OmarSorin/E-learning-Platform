@@ -1,0 +1,115 @@
+@model ELearningPlatform.Models.Course
+@using ELearningPlatform.Data
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = L["Prezentare curs"].Value;
+
+    var canViewModeration = ViewBag.CanViewModeration == true;
+    var currentUserId = UserManager.GetUserId(User);
+    var isOwner = !string.IsNullOrEmpty(currentUserId) && Model.InstructorId == currentUserId;
+
+    var badge = "bg-warning text-dark";
+    if (Model.Status == Course.StatusApproved)
+    {
+        badge = "bg-success";
+    }
+    else if (Model.Status == Course.StatusRejected)
+    {
+        badge = "bg-danger";
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    @if (isOwner)
+    {
+        <a class="btn btn-outline-secondary" asp-action="Index">@L["Înapoi la cursurile mele"]</a>
+    }
+    else if (User.IsInRole(SeedData.AdminRole))
+    {
+        <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Courses">@L["Înapoi la cursuri"]</a>
+    }
+    else
+    {
+        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">@L["Înapoi la pagina principală"]</a>
+    }
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top review-course-img" />
+            }
+            <div class="card-body">
+                @if (canViewModeration)
+                {
+                    <div class="mb-2">
+                        <span class="badge @badge">@L[Model.Status]</span>
+                    </div>
+                }
+
+                <h2 class="h4 mb-2">@Model.Title</h2>
+                <p class="text-muted mb-3">
+                    @if (Model.Category is not null)
+                    {
+                        <span>@L[Model.Category.Name]</span>
+                        <span>&bull;</span>
+                    }
+                    <span>@L[Model.Level]</span>
+                    <span>&bull;</span>
+                    <span>@L["Locuri disponibile: {0}", Model.AvailableSeats ?? 0]</span>
+                </p>
+
+                <p class="mb-3">
+                    <strong>@L["Instructor"]:</strong>
+                    @if (Model.Instructor is null)
+                    {
+                        <span class="text-muted">@L["Cont șters"]</span>
+                    }
+                    else
+                    {
+                        <span>@(string.IsNullOrWhiteSpace(Model.Instructor.FullName) ? L["Instructor"].Value : Model.Instructor.FullName)</span>
+                    }
+                </p>
+
+                <div class="mb-0">
+                    <strong>@L["Descrierea cursului"]:</strong>
+                    <p class="mt-1 mb-0 text-break" style="white-space: pre-line;">@Model.Description</p>
+                </div>
+
+                @if (canViewModeration && !string.IsNullOrWhiteSpace(Model.AdminFeedback))
+                {
+                    var feedbackAlert = Model.Status == Course.StatusRejected ? "alert-warning" : "alert-info";
+                    <div class="alert @feedbackAlert mt-3 mb-0">
+                        <strong>@L["Feedback administrator:"]</strong>
+                        <div class="mt-1 text-break" style="white-space: pre-line;">@Model.AdminFeedback</div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">@L["Lecții"]</h2>
+                @if (Model.Lessons.Count == 0)
+                {
+                    <p class="text-muted mb-0">@L["Acest curs nu are lecții adăugate momentan."]</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var lesson in Model.Lessons.OrderBy(l => l.OrderNumber).ThenBy(l => l.Id))
+                        {
+                            <li class="list-group-item px-0">
+                                <span class="fw-semibold">@lesson.OrderNumber.</span> @lesson.Title
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

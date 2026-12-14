@@ -729,4 +729,22 @@
   <data name="Opțional la aprobare, obligatoriu la respingere (maxim 500 de caractere)." xml:space="preserve">
     <value>Optional when approving, required when rejecting (maximum 500 characters).</value>
   </data>
+  <data name="Prezentare curs" xml:space="preserve">
+    <value>Course presentation</value>
+  </data>
+  <data name="Înapoi la cursurile mele" xml:space="preserve">
+    <value>Back to my courses</value>
+  </data>
+  <data name="Lecții" xml:space="preserve">
+    <value>Lessons</value>
+  </data>
+  <data name="Acest curs nu are lecții adăugate momentan." xml:space="preserve">
+    <value>This course does not have any lessons yet.</value>
+  </data>
+  <data name="Vezi detalii" xml:space="preserve">
+    <value>View details</value>
+  </data>
+  <data name="Pagina de prezentare" xml:space="preserve">
+    <value>Course page</value>
+  </data>
 </root>
