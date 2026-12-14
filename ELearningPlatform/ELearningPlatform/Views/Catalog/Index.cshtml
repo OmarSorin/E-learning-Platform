@@ -1,0 +1,53 @@
+@model List<ELearningPlatform.Models.Course>
+@{
+    ViewData["Title"] = L["Catalogul de cursuri"].Value;
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        @L["Momentan nu există cursuri disponibile."]
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(course.ImageUrl))
+                    {
+                        <img src="@course.ImageUrl" alt="@course.Title" class="card-img-top course-card-img" />
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@course.Title</h5>
+                        <p class="text-muted small mb-2">
+                            @if (course.Category is not null)
+                            {
+                                <span>@L[course.Category.Name]</span>
+                                <span>&bull;</span>
+                            }
+                            <span>@L[course.Level]</span>
+                        </p>
+                        <p class="card-text flex-grow-1">
+                            @if (course.AvailableSeats > 0)
+                            {
+                                <span class="badge bg-success">@L["Locuri disponibile: {0}", course.AvailableSeats]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@L["Nu mai sunt locuri"]</span>
+                            }
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pt-0 pb-3 px-3">
+                        <a class="btn btn-outline-primary btn-sm" asp-controller="Courses" asp-action="Show" asp-route-id="@course.Id">@L["Vezi detalii"]</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

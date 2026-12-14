@@ -747,4 +747,19 @@
   <data name="Pagina de prezentare" xml:space="preserve">
     <value>Course page</value>
   </data>
+  <data name="Catalog" xml:space="preserve">
+    <value>Catalog</value>
+  </data>
+  <data name="Catalogul de cursuri" xml:space="preserve">
+    <value>Course catalog</value>
+  </data>
+  <data name="Momentan nu există cursuri disponibile." xml:space="preserve">
+    <value>There are no courses available right now.</value>
+  </data>
+  <data name="Nu mai sunt locuri" xml:space="preserve">
+    <value>No seats left</value>
+  </data>
+  <data name="Înapoi la catalog" xml:space="preserve">
+    <value>Back to catalog</value>
+  </data>
 </root>

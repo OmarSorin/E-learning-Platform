@@ -9,6 +9,8 @@
         @L["Cursuri online scurte, create de instructori. Te înscrii la cursurile care te interesează și înveți în ritmul tău, lecție cu lecție."]
     </p>
 
+    <a class="btn btn-success btn-lg me-2" asp-controller="Catalog" asp-action="Index">@L["Vezi cursurile"]</a>
+
     @if (!User.Identity!.IsAuthenticated)
     {
         <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">@L["Creează un cont"]</a>
