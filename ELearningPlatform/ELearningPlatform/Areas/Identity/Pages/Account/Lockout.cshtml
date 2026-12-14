@@ -1,0 +1,10 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.LockoutModel
+@{
+    ViewData["Title"] = L["Cont blocat temporar"].Value;
+}
+
+<div class="alert alert-danger">
+    <h1 class="h4">@ViewData["Title"]</h1>
+    <p class="mb-0">@L["Au fost prea multe încercări greșite. Încearcă din nou peste câteva minute."]</p>
+</div>

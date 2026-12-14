@@ -54,6 +54,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
             [Display(Name = "Parolă")]
             public string Password { get; set; } = string.Empty;
 
+            [Required(ErrorMessage = "Confirmarea parolei este obligatorie.")]
             [DataType(DataType.Password)]
             [Display(Name = "Confirmă parola")]
             [Compare("Password", ErrorMessage = "Parolele nu coincid.")]
@@ -88,6 +89,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
             var result = await _userManager.CreateAsync(user, Input.Password);
             if (result.Succeeded)
             {
+                // orice cont nou e Student
                 var roleResult = await _userManager.AddToRoleAsync(user, SeedData.StudentRole);
                 if (!roleResult.Succeeded)
                 {

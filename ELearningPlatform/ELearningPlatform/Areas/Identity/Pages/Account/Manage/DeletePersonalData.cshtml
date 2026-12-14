@@ -1,0 +1,34 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+@{
+    ViewData["Title"] = L["Șterge contul"].Value;
+    ViewData["ActivePage"] = "PersonalData";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+
+<div class="alert alert-danger">
+    <p class="mb-1"><strong>@L["Ștergerea contului este definitivă și nu poate fi anulată."]</strong></p>
+    <p class="mb-0">@L["Înscrierile și wishlist-ul tău vor fi șterse."]</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <form id="delete-user" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">@L["Scrie parola pentru confirmare"]</label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <button class="btn btn-danger" type="submit">@L["Șterge definitiv contul"]</button>
+            <a asp-page="./PersonalData" class="btn btn-outline-secondary ms-2">@L["Înapoi"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,8 +1,48 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using ELearningPlatform.Data
+@{
+    ViewData["Title"] = L["Acasă"].Value;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <h1 class="display-5 fw-bold">Mini e-Learning</h1>
+    <p class="col-md-8 fs-5">
+        @L["Cursuri online scurte, create de instructori. Te înscrii la cursurile care te interesează și înveți în ritmul tău, lecție cu lecție."]
+    </p>
+
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">@L["Creează un cont"]</a>
+        <a class="btn btn-outline-primary btn-lg ms-2" asp-area="Identity" asp-page="/Account/Login">@L["Autentificare"]</a>
+    }
+    else if (User.IsInRole(SeedData.AdminRole))
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Admin" asp-action="Index">@L["Mergi la Panoul Admin"]</a>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@L["Pentru studenți"]</h5>
+                <p class="card-text">@L["Înscrie-te la cursuri, salvează-le în wishlist și lasă review-uri."]</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@L["Pentru instructori"]</h5>
+                <p class="card-text">@L["Propune cursuri, adaugă lecții cu text, imagini și video."]</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@L["Asistent AI"]</h5>
+                <p class="card-text">@L["Pe pagina fiecărui curs, un asistent răspunde la întrebări despre curs."]</p>
+            </div>
+        </div>
+    </div>
 </div>

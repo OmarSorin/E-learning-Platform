@@ -1,0 +1,55 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = L["Autentificare în doi pași"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+<partial name="_StatusMessage" model="Model.StatusMessage" />
+
+@if (Model.Is2faEnabled)
+{
+    if (Model.RecoveryCodesLeft == 0)
+    {
+        <div class="alert alert-danger">
+            <strong>@L["Nu mai ai coduri de recuperare."]</strong>
+            <p class="mb-0">@L["Trebuie să generezi coduri noi înainte să te poți autentifica cu un cod de recuperare."]</p>
+        </div>
+    }
+    else if (Model.RecoveryCodesLeft <= 3)
+    {
+        <div class="alert alert-warning">
+            <strong>@L["Mai ai {0} coduri de recuperare.", Model.RecoveryCodesLeft]</strong>
+            <p class="mb-0">@L["Ar fi bine să generezi coduri noi."]</p>
+        </div>
+    }
+
+    <p class="text-success fw-semibold">@L["Autentificarea în doi pași este activată."]</p>
+
+    <div class="mb-4">
+        @if (Model.IsMachineRemembered)
+        {
+            <form method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-primary mb-2">@L["Uită acest browser"]</button>
+            </form>
+        }
+        <a asp-page="./Disable2fa" class="btn btn-outline-danger mb-2">@L["Dezactivează"]</a>
+        <a asp-page="./GenerateRecoveryCodes" class="btn btn-outline-primary mb-2">@L["Generează coduri de recuperare noi"]</a>
+    </div>
+}
+else
+{
+    <p class="text-muted">@L["Autentificarea în doi pași nu este activată. Pentru siguranță în plus, la logare ți se va cere și un cod din aplicația de autentificare de pe telefon."]</p>
+}
+
+<h3 class="h6 mt-3">@L["Aplicația de autentificare"]</h3>
+@if (!Model.HasAuthenticator)
+{
+    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">@L["Adaugă aplicația de autentificare"]</a>
+}
+else
+{
+    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">@L["Configurează aplicația de autentificare"]</a>
+    <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-outline-danger ms-2">@L["Resetează aplicația de autentificare"]</a>
+}

@@ -1,0 +1,18 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorModel
+@{
+    ViewData["Title"] = L["Resetează aplicația de autentificare"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+
+<div class="alert alert-warning">
+    <p class="mb-1"><strong>@L["Autentificarea în doi pași va fi dezactivată."]</strong></p>
+    <p class="mb-0">@L["Cheia veche nu va mai funcționa. Va trebui să configurezi din nou aplicația de autentificare."]</p>
+</div>
+
+<form method="post">
+    <button class="btn btn-danger" type="submit">@L["Resetează cheia"]</button>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary ms-2">@L["Înapoi"]</a>
+</form>

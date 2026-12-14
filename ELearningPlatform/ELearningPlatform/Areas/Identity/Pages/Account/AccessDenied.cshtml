@@ -1,0 +1,11 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = L["Acces interzis"].Value;
+}
+
+<div class="alert alert-danger">
+    <h1 class="h4">@ViewData["Title"]</h1>
+    <p class="mb-0">@L["Nu ai dreptul să accesezi această pagină."]</p>
+</div>
+<a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">@L["Înapoi la pagina principală"]</a>

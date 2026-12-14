@@ -1,17 +1,24 @@
 @{
-    ViewData["Title"] = "Panou Administrator";
+    ViewData["Title"] = L["Panou Administrator"].Value;
 }
 
 <div class="container mt-4">
-    <div class="card shadow-sm">
+    <div class="card shadow-sm mb-4">
         <div class="card-body">
-            <h1 class="h3 mb-3">Panou Administrator</h1>
-            <p class="text-muted mb-2">
-                Această pagină este protejată prin <code>[Authorize(Roles = "Admin")]</code>.
-            </p>
+            <h1 class="h3 mb-3">@L["Panou Administrator"]</h1>
             <p class="mb-0">
-                Utilizator autentificat: <strong>@User.Identity?.Name</strong>
+                @L["Utilizator autentificat:"] <strong>@User.Identity?.Name</strong>
             </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="h5 mb-1">@L["Cereri de instructor"]</h2>
+                <p class="mb-0 text-muted">@L["Cereri în așteptare: {0}", ViewBag.PendingRequests]</p>
+            </div>
+            <a class="btn btn-primary" asp-action="Requests">@L["Vezi cererile"]</a>
         </div>
     </div>
 </div>

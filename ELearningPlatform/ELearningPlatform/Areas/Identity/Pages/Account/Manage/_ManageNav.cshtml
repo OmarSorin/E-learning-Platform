@@ -1,0 +1,11 @@
+@{
+    var activePage = ViewData["ActivePage"] as string;
+}
+
+<div class="list-group">
+    <a class="list-group-item list-group-item-action @(activePage == "Index" ? "active" : "")" asp-page="./Index">@L["Profil"]</a>
+    <a class="list-group-item list-group-item-action @(activePage == "Email" ? "active" : "")" asp-page="./Email">Email</a>
+    <a class="list-group-item list-group-item-action @(activePage == "ChangePassword" ? "active" : "")" asp-page="./ChangePassword">@L["Parolă"]</a>
+    <a class="list-group-item list-group-item-action @(activePage == "TwoFactorAuthentication" ? "active" : "")" asp-page="./TwoFactorAuthentication">@L["Autentificare în doi pași"]</a>
+    <a class="list-group-item list-group-item-action @(activePage == "PersonalData" ? "active" : "")" asp-page="./PersonalData">@L["Date personale"]</a>
+</div>

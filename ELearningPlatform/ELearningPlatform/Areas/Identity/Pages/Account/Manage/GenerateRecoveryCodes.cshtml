@@ -1,0 +1,18 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+@{
+    ViewData["Title"] = L["Generează coduri de recuperare noi"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+
+<div class="alert alert-warning">
+    <p class="mb-1"><strong>@L["Păstrează aceste coduri într-un loc sigur."]</strong></p>
+    <p class="mb-0">@L["Codurile vechi nu vor mai funcționa. Aplicația de autentificare rămâne aceeași."]</p>
+</div>
+
+<form method="post">
+    <button class="btn btn-danger" type="submit">@L["Generează coduri de recuperare noi"]</button>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary ms-2">@L["Înapoi"]</a>
+</form>
