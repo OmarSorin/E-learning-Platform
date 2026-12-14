@@ -1,0 +1,28 @@
+@model ELearningPlatform.Models.InstructorRequest
+@{
+    ViewData["Title"] = L["Cerere pentru rolul de instructor"].Value;
+}
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+        <p class="text-muted">@L["Spune-ne de ce vrei să devii instructor. Administratorul va aproba sau va respinge cererea."]</p>
+
+        <form asp-action="New" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Motivation" class="form-label">@L["Motivația"]</label>
+                <textarea asp-for="Motivation" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Motivation" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@L["Trimite cererea"]</button>
+            <a class="btn btn-outline-secondary ms-2" asp-action="Index">@L["Înapoi"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

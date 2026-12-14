@@ -249,4 +249,49 @@
   <data name="Confirmarea parolei este obligatorie." xml:space="preserve">
     <value>Password confirmation is required.</value>
   </data>
+  <data name="Ai deja o cerere în așteptare." xml:space="preserve">
+    <value>You already have a pending request.</value>
+  </data>
+  <data name="Cererea a fost trimisă." xml:space="preserve">
+    <value>Your request has been sent.</value>
+  </data>
+  <data name="Cererile mele de instructor" xml:space="preserve">
+    <value>My instructor requests</value>
+  </data>
+  <data name="Trimite o cerere" xml:space="preserve">
+    <value>Send a request</value>
+  </data>
+  <data name="Nu ai trimis nicio cerere. Dacă vrei să publici cursuri, trimite o cerere pentru rolul de instructor." xml:space="preserve">
+    <value>You haven't sent any requests. If you want to publish courses, send a request for the instructor role.</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Motivația" xml:space="preserve">
+    <value>Motivation</value>
+  </data>
+  <data name="Stare" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ai o cerere în așteptare. Poți trimite alta după ce administratorul o analizează." xml:space="preserve">
+    <value>You have a pending request. You can send another one after the administrator reviews it.</value>
+  </data>
+  <data name="Cerere pentru rolul de instructor" xml:space="preserve">
+    <value>Request for the instructor role</value>
+  </data>
+  <data name="Spune-ne de ce vrei să devii instructor. Administratorul va aproba sau va respinge cererea." xml:space="preserve">
+    <value>Tell us why you want to become an instructor. The administrator will approve or reject your request.</value>
+  </data>
+  <data name="Trimite cererea" xml:space="preserve">
+    <value>Send request</value>
+  </data>
+  <data name="Înapoi" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Devino instructor" xml:space="preserve">
+    <value>Become an instructor</value>
+  </data>
+  <data name="Înapoi la pagina principală" xml:space="preserve">
+    <value>Back to the home page</value>
+  </data>
 </root>

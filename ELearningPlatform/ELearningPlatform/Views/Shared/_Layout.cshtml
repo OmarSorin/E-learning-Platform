@@ -26,6 +26,12 @@
                         </li>
 
                         @* Meniul se schimba dupa rol. Fiecare task adauga aici link-urile lui. *@
+                        @if (User.IsInRole(SeedData.StudentRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="InstructorRequests" asp-action="Index">@L["Devino instructor"]</a>
+                            </li>
+                        }
                         @if (User.IsInRole(SeedData.AdminRole))
                         {
                             <li class="nav-item">
