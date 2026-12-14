@@ -12,6 +12,9 @@ namespace ELearningPlatform.Data
         public DbSet<InstructorRequest> InstructorRequests { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
+        public DbSet<Lesson> Lessons { get; set; }
+        public DbSet<Review> Reviews { get; set; }
+        public DbSet<FaqItem> FaqItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

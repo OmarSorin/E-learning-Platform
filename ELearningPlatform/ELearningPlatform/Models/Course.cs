@@ -55,6 +55,9 @@ namespace ELearningPlatform.Models
 
         public virtual ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
         public virtual ICollection<WishlistItem> WishlistItems { get; set; } = new List<WishlistItem>();
+        public virtual ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
+        public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+        public virtual ICollection<FaqItem> FaqItems { get; set; } = new List<FaqItem>();
 
         // pentru dropdown-urile din formular
         [NotMapped]
