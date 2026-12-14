@@ -1,6 +1,9 @@
+using System.Globalization;
+using ELearningPlatform;
 using ELearningPlatform.Data;
 using ELearningPlatform.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,13 +18,22 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddErrorDescriber<RomanianIdentityErrorDescriber>();
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>();
+
+// Traduceri: textele in romana sunt cheile, traducerea in engleza e in Resources/SharedResource.en.resx
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 // Protectie CSRF pe toate formularele POST
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-});
+})
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        // mesajele de validare din modele se traduc tot din SharedResource
+        options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource));
+    });
 
 var app = builder.Build();
 
@@ -38,6 +50,17 @@ else
 }
 
 app.UseHttpsRedirection();
+
+// Limba aleasa se citeste din cookie; implicit romana
+var supportedCultures = new[] { new CultureInfo("ro"), new CultureInfo("en") };
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("ro"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+    RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider() }
+});
+
 app.UseRouting();
 
 app.UseAuthentication();

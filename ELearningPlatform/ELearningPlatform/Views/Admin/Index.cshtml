@@ -1,13 +1,13 @@
 @{
-    ViewData["Title"] = "Panou Administrator";
+    ViewData["Title"] = L["Panou Administrator"].Value;
 }
 
 <div class="container mt-4">
     <div class="card shadow-sm">
         <div class="card-body">
-            <h1 class="h3 mb-3">Panou Administrator</h1>
+            <h1 class="h3 mb-3">@L["Panou Administrator"]</h1>
             <p class="mb-0">
-                Utilizator autentificat: <strong>@User.Identity?.Name</strong>
+                @L["Utilizator autentificat:"] <strong>@User.Identity?.Name</strong>
             </p>
         </div>
     </div>

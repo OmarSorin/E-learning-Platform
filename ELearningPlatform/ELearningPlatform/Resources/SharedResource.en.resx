@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acasă" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Adresa de email este obligatorie." xml:space="preserve">
+    <value>Email address is required.</value>
+  </data>
+  <data name="Adresa de email nu este validă." xml:space="preserve">
+    <value>Email address is not valid.</value>
+  </data>
+  <data name="Adresa de email {0} nu este validă." xml:space="preserve">
+    <value>Email address {0} is not valid.</value>
+  </data>
+  <data name="Asistent AI" xml:space="preserve">
+    <value>AI assistant</value>
+  </data>
+  <data name="Autentificare" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="Categoria este obligatorie" xml:space="preserve">
+    <value>Category is required</value>
+  </data>
+  <data name="Confirmă parola" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Contul meu" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="Conținutul lecției este obligatoriu" xml:space="preserve">
+    <value>Lesson content is required</value>
+  </data>
+  <data name="Creează un cont" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Creează un cont nou" xml:space="preserve">
+    <value>Create a new account</value>
+  </data>
+  <data name="Cursuri online scurte, create de instructori. Te înscrii la cursurile care te interesează și înveți în ritmul tău, lecție cu lecție." xml:space="preserve">
+    <value>Short online courses created by instructors. Enroll in the courses you like and learn at your own pace, lesson by lesson.</value>
+  </data>
+  <data name="Deconectare" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="Deschide meniul" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="Descrierea este obligatorie" xml:space="preserve">
+    <value>Description is required</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Email sau parolă incorectă." xml:space="preserve">
+    <value>Incorrect email or password.</value>
+  </data>
+  <data name="Există deja un cont cu adresa {0}." xml:space="preserve">
+    <value>An account with the address {0} already exists.</value>
+  </data>
+  <data name="Feedback-ul nu poate avea mai mult de 500 de caractere" xml:space="preserve">
+    <value>Feedback cannot be longer than 500 characters</value>
+  </data>
+  <data name="Link-ul nu poate avea mai mult de 500 de caractere" xml:space="preserve">
+    <value>The link cannot be longer than 500 characters</value>
+  </data>
+  <data name="Mergi la Panoul Admin" xml:space="preserve">
+    <value>Go to Admin Panel</value>
+  </data>
+  <data name="Motivația este obligatorie" xml:space="preserve">
+    <value>Motivation is required</value>
+  </data>
+  <data name="Motivația nu poate avea mai mult de 500 de caractere" xml:space="preserve">
+    <value>Motivation cannot be longer than 500 characters</value>
+  </data>
+  <data name="Motivația trebuie să aibă cel puțin 20 de caractere" xml:space="preserve">
+    <value>Motivation must be at least 20 characters long</value>
+  </data>
+  <data name="Nivelul este obligatoriu" xml:space="preserve">
+    <value>Level is required</value>
+  </data>
+  <data name="Nu ai cont?" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="Nume complet" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Numele categoriei este obligatoriu" xml:space="preserve">
+    <value>Category name is required</value>
+  </data>
+  <data name="Numele categoriei nu poate avea mai mult de 50 de caractere" xml:space="preserve">
+    <value>Category name cannot be longer than 50 characters</value>
+  </data>
+  <data name="Numele complet este obligatoriu." xml:space="preserve">
+    <value>Full name is required.</value>
+  </data>
+  <data name="Numele de utilizator {0} nu este valid." xml:space="preserve">
+    <value>Username {0} is not valid.</value>
+  </data>
+  <data name="Numele nu poate depăși {1} de caractere." xml:space="preserve">
+    <value>Name cannot be longer than {1} characters.</value>
+  </data>
+  <data name="Numărul de locuri este obligatoriu" xml:space="preserve">
+    <value>Number of seats is required</value>
+  </data>
+  <data name="Numărul de locuri trebuie să fie mai mare decât 0" xml:space="preserve">
+    <value>Number of seats must be greater than 0</value>
+  </data>
+  <data name="Numărul de ordine este obligatoriu" xml:space="preserve">
+    <value>Order number is required</value>
+  </data>
+  <data name="Numărul de ordine trebuie să fie mai mare decât 0" xml:space="preserve">
+    <value>Order number must be greater than 0</value>
+  </data>
+  <data name="Panou Admin" xml:space="preserve">
+    <value>Admin Panel</value>
+  </data>
+  <data name="Panou Administrator" xml:space="preserve">
+    <value>Admin Panel</value>
+  </data>
+  <data name="Parola este incorectă." xml:space="preserve">
+    <value>Incorrect password.</value>
+  </data>
+  <data name="Parola este obligatorie." xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="Parola trebuie să aibă cel puțin {0} caractere." xml:space="preserve">
+    <value>Password must be at least {0} characters long.</value>
+  </data>
+  <data name="Parola trebuie să aibă între {2} și {1} caractere." xml:space="preserve">
+    <value>Password must be between {2} and {1} characters long.</value>
+  </data>
+  <data name="Parola trebuie să conțină cel puțin o cifră." xml:space="preserve">
+    <value>Password must contain at least one digit.</value>
+  </data>
+  <data name="Parola trebuie să conțină cel puțin o literă mare." xml:space="preserve">
+    <value>Password must contain at least one uppercase letter.</value>
+  </data>
+  <data name="Parola trebuie să conțină cel puțin o literă mică." xml:space="preserve">
+    <value>Password must contain at least one lowercase letter.</value>
+  </data>
+  <data name="Parola trebuie să conțină cel puțin un caracter special (de exemplu ! sau #)." xml:space="preserve">
+    <value>Password must contain at least one special character (for example ! or #).</value>
+  </data>
+  <data name="Parola trebuie să conțină cel puțin {0} caractere diferite." xml:space="preserve">
+    <value>Password must contain at least {0} different characters.</value>
+  </data>
+  <data name="Parolele nu coincid." xml:space="preserve">
+    <value>Passwords do not match.</value>
+  </data>
+  <data name="Parolă" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Pe pagina fiecărui curs, un asistent răspunde la întrebări despre curs." xml:space="preserve">
+    <value>On every course page, an assistant answers questions about the course.</value>
+  </data>
+  <data name="Pentru instructori" xml:space="preserve">
+    <value>For instructors</value>
+  </data>
+  <data name="Pentru studenți" xml:space="preserve">
+    <value>For students</value>
+  </data>
+  <data name="Propune cursuri, adaugă lecții cu text, imagini și video." xml:space="preserve">
+    <value>Propose courses and add lessons with text, images and video.</value>
+  </data>
+  <data name="Rating-ul trebuie să fie între 1 și 5" xml:space="preserve">
+    <value>Rating must be between 1 and 5</value>
+  </data>
+  <data name="Review-ul nu poate avea mai mult de 1000 de caractere" xml:space="preserve">
+    <value>Review cannot be longer than 1000 characters</value>
+  </data>
+  <data name="Răspunsul este obligatoriu" xml:space="preserve">
+    <value>Answer is required</value>
+  </data>
+  <data name="Salut, {0}!" xml:space="preserve">
+    <value>Hi, {0}!</value>
+  </data>
+  <data name="Titlul este obligatoriu" xml:space="preserve">
+    <value>Title is required</value>
+  </data>
+  <data name="Titlul lecției este obligatoriu" xml:space="preserve">
+    <value>Lesson title is required</value>
+  </data>
+  <data name="Titlul nu poate avea mai mult de 100 de caractere" xml:space="preserve">
+    <value>Title cannot be longer than 100 characters</value>
+  </data>
+  <data name="Titlul trebuie să aibă cel puțin 5 caractere" xml:space="preserve">
+    <value>Title must be at least 5 characters long</value>
+  </data>
+  <data name="Utilizator autentificat:" xml:space="preserve">
+    <value>Logged in as:</value>
+  </data>
+  <data name="Închide" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Înregistrare" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Înregistrează-te" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Înscrie-te la cursuri, salvează-le în wishlist și lasă review-uri." xml:space="preserve">
+    <value>Enroll in courses, save them to your wishlist and leave reviews.</value>
+  </data>
+  <data name="Întrebarea este obligatorie" xml:space="preserve">
+    <value>Question is required</value>
+  </data>
+  <data name="Întrebarea nu poate avea mai mult de 300 de caractere" xml:space="preserve">
+    <value>Question cannot be longer than 300 characters</value>
+  </data>
+  <data name="Ține-mă minte" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="În așteptare" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Aprobat" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Respins" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Aprobată" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Respinsă" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Începător" xml:space="preserve">
+    <value>Beginner</value>
+  </data>
+  <data name="Mediu" xml:space="preserve">
+    <value>Intermediate</value>
+  </data>
+  <data name="Avansat" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Confirmarea parolei este obligatorie." xml:space="preserve">
+    <value>Password confirmation is required.</value>
+  </data>
+</root>

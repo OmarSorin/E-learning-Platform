@@ -54,6 +54,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
             [Display(Name = "Parolă")]
             public string Password { get; set; } = string.Empty;
 
+            [Required(ErrorMessage = "Confirmarea parolei este obligatorie.")]
             [DataType(DataType.Password)]
             [Display(Name = "Confirmă parola")]
             [Compare("Password", ErrorMessage = "Parolele nu coincid.")]
