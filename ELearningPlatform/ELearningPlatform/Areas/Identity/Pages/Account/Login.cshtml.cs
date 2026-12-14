@@ -53,14 +53,12 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
                 return Page();
             }
 
-            // UserName este emailul (vezi Register)
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
             if (result.Succeeded)
             {
                 return LocalRedirect(returnUrl);
             }
 
-            // contul are autentificare in doi pasi: se cere si codul din aplicatie
             if (result.RequiresTwoFactor)
             {
                 return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });

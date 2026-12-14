@@ -6,7 +6,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Starea autentificarii in doi pasi (cod din aplicatie de tip Google/Microsoft Authenticator)
     public class TwoFactorAuthenticationModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -46,7 +45,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
             return Page();
         }
 
-        // "Uita acest browser": la urmatoarea logare se cere din nou codul
         public async Task<IActionResult> OnPostAsync()
         {
             var user = await _userManager.GetUserAsync(User);

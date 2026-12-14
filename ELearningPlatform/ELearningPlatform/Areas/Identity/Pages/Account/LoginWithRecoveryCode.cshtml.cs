@@ -7,7 +7,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account
 {
-    // Logare cu un cod de recuperare, cand utilizatorul nu are telefonul
     public class LoginWithRecoveryCodeModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;

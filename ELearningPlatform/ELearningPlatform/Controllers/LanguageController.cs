@@ -5,7 +5,6 @@ namespace ELearningPlatform.Controllers
 {
     public class LanguageController : Controller
     {
-        // Salveaza limba aleasa intr-un cookie si revine pe pagina curenta
         [HttpPost]
         public IActionResult Change(string culture, string returnUrl)
         {
@@ -19,7 +18,6 @@ namespace ELearningPlatform.Controllers
                 CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
                 new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) });
 
-            // doar adrese din aplicatie, nu redirect catre alte site-uri
             if (!Url.IsLocalUrl(returnUrl))
             {
                 returnUrl = "/";

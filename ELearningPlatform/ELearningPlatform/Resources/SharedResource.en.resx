@@ -540,4 +540,49 @@
   <data name="Ține minte acest browser" xml:space="preserve">
     <value>Remember this browser</value>
   </data>
+  <data name="Cereri de instructor" xml:space="preserve">
+    <value>Instructor requests</value>
+  </data>
+  <data name="Înapoi la panou" xml:space="preserve">
+    <value>Back to dashboard</value>
+  </data>
+  <data name="Nu există cereri." xml:space="preserve">
+    <value>There are no requests.</value>
+  </data>
+  <data name="Utilizator" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Acțiuni" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Cont șters" xml:space="preserve">
+    <value>Deleted account</value>
+  </data>
+  <data name="Aprobă" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Respinge" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Cereri în așteptare: {0}" xml:space="preserve">
+    <value>Pending requests: {0}</value>
+  </data>
+  <data name="Vezi cererile" xml:space="preserve">
+    <value>View requests</value>
+  </data>
+  <data name="Cererea a fost deja analizată." xml:space="preserve">
+    <value>This request has already been reviewed.</value>
+  </data>
+  <data name="Cererea a fost aprobată. {0} este acum instructor." xml:space="preserve">
+    <value>Request approved. {0} is now an instructor.</value>
+  </data>
+  <data name="Cererea a fost respinsă." xml:space="preserve">
+    <value>The request has been rejected.</value>
+  </data>
+  <data name="Ești deja instructor." xml:space="preserve">
+    <value>You are already an instructor.</value>
+  </data>
+  <data name="Ești instructor. Poți crea cursuri." xml:space="preserve">
+    <value>You are an instructor. You can create courses.</value>
+  </data>
 </root>

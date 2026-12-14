@@ -31,7 +31,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return NotFound();
             }
 
-            // codurile au sens doar daca autentificarea in doi pasi e activata
             if (!await _userManager.GetTwoFactorEnabledAsync(user))
             {
                 return RedirectToPage("./TwoFactorAuthentication");

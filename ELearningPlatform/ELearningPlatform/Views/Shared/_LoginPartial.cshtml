@@ -5,13 +5,11 @@
 @inject UserManager<ApplicationUser> UserManager
 
 @{
-    // limba curenta ("ro" sau "en") si pagina pe care revenim dupa schimbarea limbii
     var currentLanguage = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
 <ul class="navbar-nav align-items-md-center">
-    @* Comutator de limba RO / EN *@
     <li class="nav-item me-md-2">
         <form asp-controller="Language" asp-action="Change" asp-route-returnUrl="@returnUrl" method="post" class="btn-group btn-group-sm" role="group">
             <button type="submit" name="culture" value="ro" class="btn @(currentLanguage == "ro" ? "btn-light text-primary" : "btn-outline-light")">RO</button>
@@ -24,7 +22,6 @@
     var currentUser = await UserManager.GetUserAsync(User);
     var displayName = currentUser?.FullName ?? User.Identity?.Name;
 
-    // rolul afisat langa nume
     var roleName = SeedData.StudentRole;
     if (User.IsInRole(SeedData.AdminRole))
     {

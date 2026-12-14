@@ -7,7 +7,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account
 {
-    // Pasul 2 al logarii, pentru conturile cu autentificare in doi pasi
     public class LoginWith2faModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
@@ -39,7 +38,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
 
         public async Task<IActionResult> OnGetAsync(bool rememberMe, string? returnUrl = null)
         {
-            // trebuie sa fi trecut deja de pasul 1 (email + parola)
             var user = await _signInManager.GetTwoFactorAuthenticationUserAsync();
             if (user is null)
             {

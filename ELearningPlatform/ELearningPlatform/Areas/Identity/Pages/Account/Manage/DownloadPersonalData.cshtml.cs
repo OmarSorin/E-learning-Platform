@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Trimite datele personale ale utilizatorului intr-un fisier JSON
     public class DownloadPersonalDataModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -16,7 +15,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
             _userManager = userManager;
         }
 
-        // pagina nu are interfata: se acceseaza doar prin butonul (POST) din Date personale
         public IActionResult OnGet()
         {
             return NotFound();

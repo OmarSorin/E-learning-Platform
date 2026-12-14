@@ -1,4 +1,5 @@
 @model List<ELearningPlatform.Models.InstructorRequest>
+@using ELearningPlatform.Data
 @{
     ViewData["Title"] = L["Cererile mele de instructor"].Value;
 }
@@ -6,11 +7,18 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">@ViewData["Title"]</h1>
 
-    @if (ViewBag.HasPending == false)
+    @if (ViewBag.HasPending == false && !User.IsInRole(SeedData.InstructorRole))
     {
         <a class="btn btn-primary" asp-action="New">@L["Trimite o cerere"]</a>
     }
 </div>
+
+@if (User.IsInRole(SeedData.InstructorRole))
+{
+    <div class="alert alert-success">
+        @L["Ești instructor. Poți crea cursuri."]
+    </div>
+}
 
 @if (Model.Count == 0)
 {
@@ -31,7 +39,6 @@ else
         <tbody>
             @foreach (var request in Model)
             {
-                // culoarea etichetei dupa stare
                 var badge = "bg-warning text-dark";
                 if (request.Status == InstructorRequest.StatusApproved)
                 {

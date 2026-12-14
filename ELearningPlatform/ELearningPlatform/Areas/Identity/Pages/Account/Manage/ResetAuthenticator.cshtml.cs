@@ -38,7 +38,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return NotFound();
             }
 
-            // cheia veche nu mai e valabila; autentificarea in doi pasi se opreste
             await _userManager.SetTwoFactorEnabledAsync(user, false);
             await _userManager.ResetAuthenticatorKeyAsync(user);
             await _signInManager.RefreshSignInAsync(user);

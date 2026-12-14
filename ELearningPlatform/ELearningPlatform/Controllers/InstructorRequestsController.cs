@@ -8,7 +8,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Controllers
 {
-    // Cererile pentru rolul de instructor, trimise de studenti
     [Authorize(Roles = SeedData.StudentRole)]
     public class InstructorRequestsController : Controller
     {
@@ -26,7 +25,6 @@ namespace ELearningPlatform.Controllers
             L = localizer;
         }
 
-        // Cererile utilizatorului curent, cea mai noua prima
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -37,7 +35,6 @@ namespace ELearningPlatform.Controllers
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
 
-            // butonul "Trimite o cerere" apare doar daca nu are deja una in asteptare
             ViewBag.HasPending = requests.Any(r => r.Status == InstructorRequest.StatusPending);
 
             return View(requests);
@@ -46,6 +43,13 @@ namespace ELearningPlatform.Controllers
         [HttpGet]
         public async Task<IActionResult> New()
         {
+            if (User.IsInRole(SeedData.InstructorRole))
+            {
+                TempData["message"] = L["Ești deja instructor."].Value;
+                TempData["messageType"] = "alert-info";
+                return RedirectToAction("Index");
+            }
+
             if (await HasPendingRequest())
             {
                 TempData["message"] = L["Ai deja o cerere în așteptare."].Value;
@@ -59,12 +63,17 @@ namespace ELearningPlatform.Controllers
         [HttpPost]
         public async Task<IActionResult> New(InstructorRequest request)
         {
-            // campurile setate pe server, nu din formular
             request.UserId = _userManager.GetUserId(User);
             request.Status = InstructorRequest.StatusPending;
             request.CreatedAt = DateTime.Now;
 
-            // verificare si pe server: o singura cerere in asteptare
+            if (User.IsInRole(SeedData.InstructorRole))
+            {
+                TempData["message"] = L["Ești deja instructor."].Value;
+                TempData["messageType"] = "alert-info";
+                return RedirectToAction("Index");
+            }
+
             if (await HasPendingRequest())
             {
                 TempData["message"] = L["Ai deja o cerere în așteptare."].Value;
@@ -86,7 +95,6 @@ namespace ELearningPlatform.Controllers
             }
         }
 
-        // Are utilizatorul curent o cerere in asteptare?
         [NonAction]
         private async Task<bool> HasPendingRequest()
         {

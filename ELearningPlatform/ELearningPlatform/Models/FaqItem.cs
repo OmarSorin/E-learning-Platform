@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ELearningPlatform.Models
 {
-    // Intrebare frecventa a unui curs, folosita si de asistentul AI
     public class FaqItem
     {
         [Key]

@@ -7,8 +7,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Schimbarea adresei de email. Aplicatia nu trimite emailuri,
-    // asa ca adresa noua se salveaza direct (si devine si numele de utilizator).
     public class EmailModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -75,7 +73,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return RedirectToPage();
             }
 
-            // numele de utilizator este emailul; verifica si ca adresa nu e deja folosita
             var result = await _userManager.SetUserNameAsync(user, Input.NewEmail);
             if (result.Succeeded)
             {
@@ -91,11 +88,9 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            // fara trimitere de emailuri, adresa noua este considerata confirmata (ca la inregistrare)
             user.EmailConfirmed = true;
             await _userManager.UpdateAsync(user);
 
-            // numele afisat in cookie-ul de autentificare se schimba
             await _signInManager.RefreshSignInAsync(user);
 
             StatusMessage = L["Adresa de email a fost schimbată."];

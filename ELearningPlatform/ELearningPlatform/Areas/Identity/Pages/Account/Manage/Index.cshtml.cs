@@ -7,7 +7,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Profilul utilizatorului: nume complet si telefon
     public class IndexModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -21,7 +20,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 
         public string Email { get; set; } = string.Empty;
 
-        // mesajul de succes ramane dupa redirect
         [TempData]
         public string? StatusMessage { get; set; }
 

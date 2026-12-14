@@ -3,7 +3,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Data
 {
-    // Mesajele de eroare Identity, in limba aleasa (romana sau engleza)
     public class LocalizedIdentityErrorDescriber : IdentityErrorDescriber
     {
         private readonly IStringLocalizer<SharedResource> L;

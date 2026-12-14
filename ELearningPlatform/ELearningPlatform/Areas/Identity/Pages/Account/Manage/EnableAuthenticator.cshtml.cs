@@ -8,8 +8,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Legarea unei aplicatii de autentificare: utilizatorul introduce cheia in aplicatie,
-    // apoi scrie aici codul de 6 cifre generat de ea.
     public class EnableAuthenticatorModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -66,7 +64,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            // codul poate fi scris cu spatii sau cratime
             var code = Input.Code.Replace(" ", string.Empty).Replace("-", string.Empty);
 
             var isValid = await _userManager.VerifyTwoFactorTokenAsync(
@@ -82,7 +79,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
             await _userManager.SetTwoFactorEnabledAsync(user, true);
             StatusMessage = L["Aplicația de autentificare a fost verificată."];
 
-            // prima activare: se genereaza codurile de recuperare
             if (await _userManager.CountRecoveryCodesAsync(user) == 0)
             {
                 var recoveryCodes = await _userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10);
@@ -93,7 +89,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
             return RedirectToPage("./TwoFactorAuthentication");
         }
 
-        // cheia secreta a utilizatorului, afisata in grupe de cate 4 caractere
         private async Task LoadSharedKeyAsync(ApplicationUser user)
         {
             var key = await _userManager.GetAuthenticatorKeyAsync(user);

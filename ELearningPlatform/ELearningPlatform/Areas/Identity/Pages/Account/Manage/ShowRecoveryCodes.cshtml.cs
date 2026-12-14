@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Afiseaza o singura data codurile de recuperare generate
     public class ShowRecoveryCodesModel : PageModel
     {
         [TempData]

@@ -18,16 +18,13 @@ namespace ELearningPlatform.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // primul! configureaza tabelele Identity
             base.OnModelCreating(modelBuilder);
 
-            // Curs - Instructor: un instructor are mai multe cursuri
             modelBuilder.Entity<Course>()
                 .HasOne(c => c.Instructor)
                 .WithMany(u => u.Courses)
                 .HasForeignKey(c => c.InstructorId);
 
-            // Inscriere: cheie primara compusa, un student o singura data la un curs
             modelBuilder.Entity<Enrollment>()
                 .HasKey(e => new { e.UserId, e.CourseId });
 
@@ -41,7 +38,6 @@ namespace ELearningPlatform.Data
                 .WithMany(c => c.Enrollments)
                 .HasForeignKey(e => e.CourseId);
 
-            // Wishlist: cheie primara compusa, un curs o singura data in wishlist
             modelBuilder.Entity<WishlistItem>()
                 .HasKey(w => new { w.UserId, w.CourseId });
 

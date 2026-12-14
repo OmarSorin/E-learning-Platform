@@ -70,7 +70,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
             var result = await _userManager.ChangePasswordAsync(user, Input.OldPassword, Input.NewPassword);
             if (!result.Succeeded)
             {
-                // ex: parola actuala gresita, parola noua prea slaba (mesaje traduse)
                 foreach (var error in result.Errors)
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
@@ -78,7 +77,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            // reinnoieste cookie-ul de autentificare, altfel utilizatorul ar fi delogat
             await _signInManager.RefreshSignInAsync(user);
 
             StatusMessage = L["Parola a fost schimbată."];

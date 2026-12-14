@@ -1,7 +1,5 @@
 namespace ELearningPlatform.Models
 {
-    // Tabel asociativ student - curs pentru wishlist.
-    // Cheia primara compusa (UserId, CourseId) impiedica adaugarea aceluiasi curs de doua ori.
     public class WishlistItem
     {
         public string UserId { get; set; } = string.Empty;

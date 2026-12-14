@@ -9,7 +9,6 @@ using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
 {
-    // Stergerea definitiva a contului, dupa confirmarea parolei
     public class DeletePersonalDataModel : PageModel
     {
         private readonly ApplicationDbContext db;
@@ -70,9 +69,6 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            // Cererile, cursurile si review-urile raman, dar fara autor (UserId devine null).
-            // Le incarcam ca EF sa poata pune null inainte de stergere.
-            // Inscrierile si wishlist-ul se sterg automat (cascade).
             await db.InstructorRequests.Where(r => r.UserId == user.Id).LoadAsync();
             await db.Courses.Where(c => c.InstructorId == user.Id).LoadAsync();
             await db.Reviews.Where(r => r.UserId == user.Id).LoadAsync();
