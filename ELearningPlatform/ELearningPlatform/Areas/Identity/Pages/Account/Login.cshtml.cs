@@ -59,6 +59,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
                 return LocalRedirect(returnUrl);
             }
 
+            // contul are 2FA activat, cerem codul
             if (result.RequiresTwoFactor)
             {
                 return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });

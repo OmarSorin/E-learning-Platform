@@ -69,6 +69,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
+            // incarcam datele legate ca EF sa le puna UserId pe null
             await db.InstructorRequests.Where(r => r.UserId == user.Id).LoadAsync();
             await db.Courses.Where(c => c.InstructorId == user.Id).LoadAsync();
             await db.Reviews.Where(r => r.UserId == user.Id).LoadAsync();

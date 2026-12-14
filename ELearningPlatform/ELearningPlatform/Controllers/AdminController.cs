@@ -39,6 +39,7 @@ namespace ELearningPlatform.Controllers
         {
             var requests = await db.InstructorRequests
                 .Include(r => r.User)
+                // cele in asteptare primele
                 .OrderByDescending(r => r.Status == InstructorRequest.StatusPending)
                 .ThenByDescending(r => r.CreatedAt)
                 .ToListAsync();
@@ -58,6 +59,7 @@ namespace ELearningPlatform.Controllers
                 return NotFound();
             }
 
+            // o cerere se analizeaza o singura data
             if (request.Status != InstructorRequest.StatusPending || request.User is null)
             {
                 TempData["message"] = L["Cererea a fost deja analizată."].Value;
@@ -65,6 +67,7 @@ namespace ELearningPlatform.Controllers
                 return RedirectToAction("Requests");
             }
 
+            // ramane si Student
             if (!await _userManager.IsInRoleAsync(request.User, SeedData.InstructorRole))
             {
                 await _userManager.AddToRoleAsync(request.User, SeedData.InstructorRole);

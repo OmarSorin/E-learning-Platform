@@ -89,6 +89,7 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
             var result = await _userManager.CreateAsync(user, Input.Password);
             if (result.Succeeded)
             {
+                // orice cont nou e Student
                 var roleResult = await _userManager.AddToRoleAsync(user, SeedData.StudentRole);
                 if (!roleResult.Succeeded)
                 {

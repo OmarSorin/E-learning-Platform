@@ -13,11 +13,13 @@ namespace ELearningPlatform.Controllers
                 culture = "ro";
             }
 
+            // cookie-ul de limba tine un an
             Response.Cookies.Append(
                 CookieRequestCultureProvider.DefaultCookieName,
                 CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
                 new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) });
 
+            // nu redirectionam catre alte site-uri
             if (!Url.IsLocalUrl(returnUrl))
             {
                 returnUrl = "/";

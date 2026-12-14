@@ -25,6 +25,7 @@
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@L["Acasă"]</a>
                         </li>
 
+                        @* meniul depinde de rol *@
                         @if (User.IsInRole(SeedData.StudentRole) && !User.IsInRole(SeedData.InstructorRole))
                         {
                             <li class="nav-item">
@@ -46,6 +47,7 @@
 
     <div class="container flex-grow-1">
         <main role="main" class="pb-4">
+            @* mesajele din TempData *@
             @if (TempData["message"] != null)
             {
                 <div class="alert @TempData["messageType"] alert-dismissible fade show" role="alert">

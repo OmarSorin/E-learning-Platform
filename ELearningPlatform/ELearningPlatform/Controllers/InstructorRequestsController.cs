@@ -63,6 +63,7 @@ namespace ELearningPlatform.Controllers
         [HttpPost]
         public async Task<IActionResult> New(InstructorRequest request)
         {
+            // campurile astea nu vin din formular
             request.UserId = _userManager.GetUserId(User);
             request.Status = InstructorRequest.StatusPending;
             request.CreatedAt = DateTime.Now;
@@ -74,6 +75,7 @@ namespace ELearningPlatform.Controllers
                 return RedirectToAction("Index");
             }
 
+            // verificat si aici, nu doar la GET
             if (await HasPendingRequest())
             {
                 TempData["message"] = L["Ai deja o cerere în așteptare."].Value;

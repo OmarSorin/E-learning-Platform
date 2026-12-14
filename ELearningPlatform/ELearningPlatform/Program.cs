@@ -19,13 +19,16 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.R
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddErrorDescriber<LocalizedIdentityErrorDescriber>();
 
+// rolurile se recitesc din DB la fiecare request (instructor aprobat fara relogare)
 builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 {
     options.ValidationInterval = TimeSpan.Zero;
 });
 
+// traduceri RO/EN din Resources/SharedResource.en.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
+// token CSRF obligatoriu pe toate POST-urile
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
@@ -50,6 +53,7 @@ else
 
 app.UseHttpsRedirection();
 
+// limba se ia din cookie, implicit romana
 var supportedCultures = new[] { new CultureInfo("ro"), new CultureInfo("en") };
 app.UseRequestLocalization(new RequestLocalizationOptions
 {

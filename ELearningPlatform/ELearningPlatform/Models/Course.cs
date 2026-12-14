@@ -43,6 +43,7 @@ namespace ELearningPlatform.Models
         public int? CategoryId { get; set; }
         public virtual Category? Category { get; set; }
 
+        // se seteaza in controller, nu din formular
         public string? InstructorId { get; set; }
         public virtual ApplicationUser? Instructor { get; set; }
 
@@ -52,6 +53,7 @@ namespace ELearningPlatform.Models
         public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
         public virtual ICollection<FaqItem> FaqItems { get; set; } = new List<FaqItem>();
 
+        // pentru dropdown-urile din formular, nu se salveaza in DB
         [NotMapped]
         public IEnumerable<SelectListItem> Categ { get; set; } = Enumerable.Empty<SelectListItem>();
 

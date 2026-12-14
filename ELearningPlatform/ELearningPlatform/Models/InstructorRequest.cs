@@ -16,6 +16,7 @@ namespace ELearningPlatform.Models
         [MinLength(20, ErrorMessage = "Motivația trebuie să aibă cel puțin 20 de caractere")]
         public string Motivation { get; set; } = string.Empty;
 
+        // Status si UserId se seteaza in controller
         public string Status { get; set; } = StatusPending;
 
         public DateTime CreatedAt { get; set; }
