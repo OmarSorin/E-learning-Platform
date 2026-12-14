@@ -1,30 +1,45 @@
-﻿@using ELearningPlatform.Models
+@using ELearningPlatform.Data
+@using ELearningPlatform.Models
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-<ul class="navbar-nav">
+<ul class="navbar-nav align-items-md-center">
 @if (SignInManager.IsSignedIn(User))
 {
     var currentUser = await UserManager.GetUserAsync(User);
     var displayName = currentUser?.FullName ?? User.Identity?.Name;
 
+    // rolul afisat langa nume
+    var roleName = SeedData.StudentRole;
+    if (User.IsInRole(SeedData.AdminRole))
+    {
+        roleName = SeedData.AdminRole;
+    }
+    else if (User.IsInRole(SeedData.InstructorRole))
+    {
+        roleName = SeedData.InstructorRole;
+    }
+
     <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Contul meu">Salut, @displayName!</a>
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Contul meu">
+            Salut, @displayName!
+            <span class="badge bg-light text-primary ms-1">@roleName</span>
+        </a>
     </li>
     <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Deconectare</button>
+        <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="submit" class="nav-link btn btn-link">Deconectare</button>
         </form>
     </li>
 }
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Înregistrare</a>
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Înregistrare</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Autentificare</a>
+        <a class="btn btn-light btn-sm text-primary ms-md-2" asp-area="Identity" asp-page="/Account/Login">Autentificare</a>
     </li>
 }
 </ul>
