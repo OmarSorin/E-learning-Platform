@@ -1,0 +1,25 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = L["Coduri de recuperare"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+<partial name="_StatusMessage" model="Model.StatusMessage" />
+
+<div class="alert alert-warning">
+    <strong>@L["Păstrează aceste coduri într-un loc sigur."]</strong>
+    <p class="mb-0">@L["Dacă pierzi telefonul și nu ai codurile de recuperare, nu te vei mai putea autentifica."]</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        @foreach (var code in Model.RecoveryCodes!)
+        {
+            <code class="d-inline-block fs-6 me-3 mb-2">@code</code>
+        }
+    </div>
+</div>
+
+<a asp-page="./TwoFactorAuthentication" class="btn btn-primary mt-3">@L["Gata"]</a>

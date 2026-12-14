@@ -1,0 +1,23 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+@{
+    ViewData["Title"] = L["Date personale"].Value;
+    ViewData["ActivePage"] = "PersonalData";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-lg-8">
+        <p>@L["Contul tău conține datele personale pe care ni le-ai dat. Le poți descărca sau poți șterge contul."]</p>
+
+        <form id="download-data" asp-page="DownloadPersonalData" method="post" class="mb-3">
+            <button class="btn btn-primary" type="submit">@L["Descarcă datele"]</button>
+        </form>
+
+        <div class="alert alert-danger">
+            <strong>@L["Ștergerea contului este definitivă și nu poate fi anulată."]</strong>
+        </div>
+        <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">@L["Șterge contul"]</a>
+    </div>
+</div>

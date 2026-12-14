@@ -1,0 +1,40 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+@{
+    ViewData["Title"] = L["Configurează aplicația de autentificare"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+<partial name="_StatusMessage" model="Model.StatusMessage" />
+
+<ol class="list">
+    <li class="mb-2">
+        @L["Instalează pe telefon o aplicație de autentificare, de exemplu Microsoft Authenticator sau Google Authenticator."]
+    </li>
+    <li class="mb-2">
+        @L["În aplicație, alege adăugarea unui cont cu cheie introdusă manual și scrie această cheie:"]
+        <div class="mt-2"><kbd class="fs-6">@Model.SharedKey</kbd></div>
+        <small class="text-muted">@L["Spațiile și literele mari/mici nu contează."]</small>
+    </li>
+    <li class="mb-2">
+        @L["Aplicația îți va afișa un cod de 6 cifre. Scrie-l mai jos."]
+        <div class="row mt-2">
+            <div class="col-md-6">
+                <form id="send-code" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Input.Code" class="form-label"></label>
+                        <input asp-for="Input.Code" class="form-control" autocomplete="off" />
+                        <span asp-validation-for="Input.Code" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">@L["Verifică"]</button>
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                </form>
+            </div>
+        </div>
+    </li>
+</ol>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@page
+@model ELearningPlatform.Areas.Identity.Pages.Account.Manage.Disable2faModel
+@{
+    ViewData["Title"] = L["Dezactivează autentificarea în doi pași"].Value;
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<h2 class="h5">@ViewData["Title"]</h2>
+
+<div class="alert alert-warning">
+    <p class="mb-0">@L["La logare nu ți se va mai cere codul din aplicație. Cheia aplicației rămâne aceeași, deci o poți reactiva oricând."]</p>
+</div>
+
+<form method="post">
+    <button class="btn btn-danger" type="submit">@L["Dezactivează"]</button>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary ms-2">@L["Înapoi"]</a>
+</form>

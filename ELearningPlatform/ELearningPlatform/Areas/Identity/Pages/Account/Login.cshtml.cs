@@ -60,6 +60,17 @@ namespace ELearningPlatform.Areas.Identity.Pages.Account
                 return LocalRedirect(returnUrl);
             }
 
+            // contul are autentificare in doi pasi: se cere si codul din aplicatie
+            if (result.RequiresTwoFactor)
+            {
+                return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });
+            }
+
+            if (result.IsLockedOut)
+            {
+                return RedirectToPage("./Lockout");
+            }
+
             ModelState.AddModelError(string.Empty, L["Email sau parolă incorectă."]);
             return Page();
         }
