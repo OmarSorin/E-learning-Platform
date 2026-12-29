@@ -1,0 +1,65 @@
+@model List<ELearningPlatform.Models.ApplicationUser>
+@using ELearningPlatform.Data
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = L["Utilizatori"].Value;
+
+    var currentUserId = UserManager.GetUserId(User);
+    string[] roles = [SeedData.StudentRole, SeedData.InstructorRole, SeedData.AdminRole];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-outline-secondary" asp-action="Index">@L["Înapoi la panou"]</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>@L["Utilizator"]</th>
+                @foreach (var role in roles)
+                {
+                    <th style="width: 160px">@role</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                var userRoles = await UserManager.GetRolesAsync(user);
+
+                <tr>
+                    <td>
+                        <strong>@user.FullName</strong><br />
+                        <small class="text-muted">@user.Email</small>
+                    </td>
+                    @foreach (var role in roles)
+                    {
+                        <td>
+                            @if (!userRoles.Contains(role))
+                            {
+                                <form method="post" asp-action="AddRole" asp-route-id="@user.Id">
+                                    <input type="hidden" name="role" value="@role" />
+                                    <button type="submit" class="btn btn-outline-success btn-sm">@L["Acordă"]</button>
+                                </form>
+                            }
+                            else if (user.Id == currentUserId && role == SeedData.AdminRole)
+                            {
+                                <span class="badge bg-primary">@L["Contul tău"]</span>
+                            }
+                            else
+                            {
+                                <form method="post" asp-action="RemoveRole" asp-route-id="@user.Id">
+                                    <input type="hidden" name="role" value="@role" />
+                                    <button type="submit" class="btn btn-danger btn-sm">@L["Revocă"]</button>
+                                </form>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

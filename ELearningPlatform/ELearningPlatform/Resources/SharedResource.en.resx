@@ -825,4 +825,31 @@
   <data name="Înscris la" xml:space="preserve">
     <value>Enrolled on</value>
   </data>
+  <data name="Utilizatori" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Conturi înregistrate: {0}" xml:space="preserve">
+    <value>Registered accounts: {0}</value>
+  </data>
+  <data name="Vezi utilizatorii" xml:space="preserve">
+    <value>View users</value>
+  </data>
+  <data name="Acordă" xml:space="preserve">
+    <value>Grant</value>
+  </data>
+  <data name="Revocă" xml:space="preserve">
+    <value>Revoke</value>
+  </data>
+  <data name="Contul tău" xml:space="preserve">
+    <value>Your account</value>
+  </data>
+  <data name="{0} are acum rolul {1}." xml:space="preserve">
+    <value>{0} now has the {1} role.</value>
+  </data>
+  <data name="{0} nu mai are rolul {1}." xml:space="preserve">
+    <value>{0} no longer has the {1} role.</value>
+  </data>
+  <data name="Nu îți poți revoca propriul rol de administrator." xml:space="preserve">
+    <value>You cannot revoke your own administrator role.</value>
+  </data>
 </root>

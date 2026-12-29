@@ -34,7 +34,75 @@ namespace ELearningPlatform.Controllers
             ViewBag.PendingCourses = await db.Courses
                 .CountAsync(c => c.Status == Course.StatusPending);
 
+            ViewBag.UsersCount = await db.Users.CountAsync();
+
             return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Users()
+        {
+            var users = await db.Users
+                .OrderBy(u => u.Email)
+                .ToListAsync();
+
+            return View(users);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddRole(string id, string role)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user is null || !IsValidRole(role))
+            {
+                return NotFound();
+            }
+
+            if (!await _userManager.IsInRoleAsync(user, role))
+            {
+                await _userManager.AddToRoleAsync(user, role);
+            }
+
+            TempData["message"] = L["{0} are acum rolul {1}.", user.Email!, role].Value;
+            TempData["messageType"] = "alert-success";
+            return RedirectToAction("Users");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RemoveRole(string id, string role)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user is null || !IsValidRole(role))
+            {
+                return NotFound();
+            }
+
+            // altfel adminul ar ramane fara acces la panou
+            if (user.Id == _userManager.GetUserId(User) && role == SeedData.AdminRole)
+            {
+                TempData["message"] = L["Nu îți poți revoca propriul rol de administrator."].Value;
+                TempData["messageType"] = "alert-danger";
+                return RedirectToAction("Users");
+            }
+
+            if (await _userManager.IsInRoleAsync(user, role))
+            {
+                await _userManager.RemoveFromRoleAsync(user, role);
+            }
+
+            TempData["message"] = L["{0} nu mai are rolul {1}.", user.Email!, role].Value;
+            TempData["messageType"] = "alert-info";
+            return RedirectToAction("Users");
+        }
+
+        [NonAction]
+        private bool IsValidRole(string role)
+        {
+            return role == SeedData.StudentRole
+                || role == SeedData.InstructorRole
+                || role == SeedData.AdminRole;
         }
 
         [HttpGet]
