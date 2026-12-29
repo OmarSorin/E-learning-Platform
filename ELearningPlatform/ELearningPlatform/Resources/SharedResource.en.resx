@@ -789,4 +789,31 @@
   <data name="Locurile s-au schimbat între timp. Verifică pagina și încearcă din nou." xml:space="preserve">
     <value>The seats have changed in the meantime. Check the page and try again.</value>
   </data>
+  <data name="Wishlist" xml:space="preserve">
+    <value>Wishlist</value>
+  </data>
+  <data name="Nu ai niciun curs în wishlist." xml:space="preserve">
+    <value>You have no courses in your wishlist.</value>
+  </data>
+  <data name="Scoate" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Adaugă în wishlist" xml:space="preserve">
+    <value>Add to wishlist</value>
+  </data>
+  <data name="Vezi wishlist-ul" xml:space="preserve">
+    <value>View wishlist</value>
+  </data>
+  <data name="Nu poți adăuga acest curs în wishlist." xml:space="preserve">
+    <value>You cannot add this course to your wishlist.</value>
+  </data>
+  <data name="Cursul este deja în wishlist." xml:space="preserve">
+    <value>The course is already in your wishlist.</value>
+  </data>
+  <data name="Cursul a fost adăugat în wishlist." xml:space="preserve">
+    <value>The course has been added to your wishlist.</value>
+  </data>
+  <data name="Cursul a fost scos din wishlist." xml:space="preserve">
+    <value>The course has been removed from your wishlist.</value>
+  </data>
 </root>

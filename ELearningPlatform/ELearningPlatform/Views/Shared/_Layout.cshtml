@@ -29,6 +29,12 @@
                         </li>
 
                         @* meniul depinde de rol *@
+                        @if (User.IsInRole(SeedData.StudentRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Wishlist" asp-action="Index">@L["Wishlist"]</a>
+                            </li>
+                        }
                         @if (User.IsInRole(SeedData.StudentRole) && !User.IsInRole(SeedData.InstructorRole))
                         {
                             <li class="nav-item">

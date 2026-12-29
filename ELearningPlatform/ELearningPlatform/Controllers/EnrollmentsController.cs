@@ -85,6 +85,14 @@ namespace ELearningPlatform.Controllers
             db.Enrollments.Add(enrollment);
             course.AvailableSeats = course.AvailableSeats - 1;
 
+            // dupa inscriere cursul dispare din wishlist
+            var wishlistItem = await db.WishlistItems
+                .FirstOrDefaultAsync(w => w.UserId == userId && w.CourseId == courseId);
+            if (wishlistItem is not null)
+            {
+                db.WishlistItems.Remove(wishlistItem);
+            }
+
             try
             {
                 await db.SaveChangesAsync();
