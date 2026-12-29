@@ -77,6 +77,10 @@ namespace ELearningPlatform.Controllers
             }
 
             ViewBag.CanViewModeration = isOwnerOrAdmin;
+            ViewBag.IsEnrolled = await db.Enrollments
+                .AnyAsync(e => e.UserId == currentUserId && e.CourseId == id);
+            ViewBag.IsInWishlist = await db.WishlistItems
+                .AnyAsync(w => w.UserId == currentUserId && w.CourseId == id);
             return View(course);
         }
 

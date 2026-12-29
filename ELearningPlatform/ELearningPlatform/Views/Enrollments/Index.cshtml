@@ -1,0 +1,41 @@
+@model List<ELearningPlatform.Models.Enrollment>
+@{
+    ViewData["Title"] = L["Cursurile mele"].Value;
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        @L["Nu ești înscris la niciun curs."]
+        <a asp-controller="Catalog" asp-action="Index">@L["Vezi cursurile"]</a>
+    </div>
+}
+else
+{
+    <table class="table table-bordered align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>@L["Curs"]</th>
+                <th style="width: 200px">@L["Instructor"]</th>
+                <th style="width: 150px">@L["Înscris la"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var enrollment in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Courses" asp-action="Show" asp-route-id="@enrollment.CourseId">@enrollment.Course?.Title</a>
+                    </td>
+                    <td>@(enrollment.Course?.Instructor?.FullName ?? "-")</td>
+                    <td>@enrollment.EnrolledAt.ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h4 mt-4 mb-3">@L["Wishlist"]</h2>
+<partial name="_WishlistCourses" model="ViewBag.Wishlist" />

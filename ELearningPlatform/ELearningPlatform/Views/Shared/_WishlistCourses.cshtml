@@ -1,0 +1,42 @@
+@model List<ELearningPlatform.Models.WishlistItem>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">@L["Nu ai niciun curs în wishlist."]</div>
+}
+else
+{
+    <table class="table table-bordered align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>@L["Curs"]</th>
+                <th style="width: 120px">@L["Locuri"]</th>
+                <th style="width: 220px">@L["Acțiuni"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Courses" asp-action="Show" asp-route-id="@item.CourseId">@item.Course?.Title</a>
+                    </td>
+                    <td>@(item.Course?.AvailableSeats ?? 0)</td>
+                    <td>
+                        @if (item.Course?.AvailableSeats > 0)
+                        {
+                            <form method="post" asp-controller="Enrollments" asp-action="New" class="d-inline">
+                                <input type="hidden" name="courseId" value="@item.CourseId" />
+                                <button type="submit" class="btn btn-primary btn-sm">@L["Înscrie-te"]</button>
+                            </form>
+                        }
+                        <form method="post" asp-controller="Wishlist" asp-action="Delete" class="d-inline">
+                            <input type="hidden" name="courseId" value="@item.CourseId" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">@L["Scoate"]</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

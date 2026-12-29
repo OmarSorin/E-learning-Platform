@@ -29,6 +29,8 @@ namespace ELearningPlatform.Models
 
         [Required(ErrorMessage = "Numărul de locuri este obligatoriu")]
         [Range(1, int.MaxValue, ErrorMessage = "Numărul de locuri trebuie să fie mai mare decât 0")]
+        // la salvare se verifica daca locurile s-au schimbat intre timp
+        [ConcurrencyCheck]
         public int? AvailableSeats { get; set; }
 
         [Required(ErrorMessage = "Nivelul este obligatoriu")]
