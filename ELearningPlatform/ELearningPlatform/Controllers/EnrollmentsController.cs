@@ -1,6 +1,8 @@
 using ELearningPlatform.Data;
 using ELearningPlatform.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 namespace ELearningPlatform.Controllers
@@ -8,13 +10,16 @@ namespace ELearningPlatform.Controllers
     public class EnrollmentsController : Controller
     {
         private readonly ApplicationDbContext db;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IStringLocalizer<SharedResource> L;
 
         public EnrollmentsController(
             ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager,
             IStringLocalizer<SharedResource> localizer)
         {
             db = context;
+            _userManager = userManager;
             L = localizer;
         }
 
@@ -37,6 +42,52 @@ namespace ELearningPlatform.Controllers
                 return RedirectToPage("/Account/Login", new { area = "Identity", returnUrl = returnUrl });
             }
 
+            var userId = _userManager.GetUserId(User);
+
+            if (userId is null || !User.IsInRole(SeedData.StudentRole))
+            {
+                TempData["message"] = L["Doar studenții se pot înscrie la cursuri."].Value;
+                TempData["messageType"] = "alert-danger";
+                return RedirectToAction("Show", "Courses", new { id = courseId });
+            }
+
+            if (course.InstructorId == userId)
+            {
+                TempData["message"] = L["Nu te poți înscrie la propriul curs."].Value;
+                TempData["messageType"] = "alert-warning";
+                return RedirectToAction("Show", "Courses", new { id = courseId });
+            }
+
+            var alreadyEnrolled = await db.Enrollments
+                .AnyAsync(e => e.UserId == userId && e.CourseId == courseId);
+
+            if (alreadyEnrolled)
+            {
+                TempData["message"] = L["Ești deja înscris la acest curs."].Value;
+                TempData["messageType"] = "alert-info";
+                return RedirectToAction("Show", "Courses", new { id = courseId });
+            }
+
+            if (course.AvailableSeats is null || course.AvailableSeats <= 0)
+            {
+                TempData["message"] = L["Nu mai sunt locuri disponibile la acest curs."].Value;
+                TempData["messageType"] = "alert-danger";
+                return RedirectToAction("Show", "Courses", new { id = courseId });
+            }
+
+            Enrollment enrollment = new Enrollment
+            {
+                UserId = userId,
+                CourseId = courseId,
+                EnrolledAt = DateTime.Now
+            };
+
+            db.Enrollments.Add(enrollment);
+            course.AvailableSeats = course.AvailableSeats - 1;
+            await db.SaveChangesAsync();
+
+            TempData["message"] = L["Te-ai înscris la curs."].Value;
+            TempData["messageType"] = "alert-success";
             return RedirectToAction("Show", "Courses", new { id = courseId });
         }
     }

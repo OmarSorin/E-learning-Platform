@@ -768,4 +768,22 @@
   <data name="Pentru a continua, autentifică-te sau creează un cont" xml:space="preserve">
     <value>To continue, log in or create an account</value>
   </data>
+  <data name="Doar studenții se pot înscrie la cursuri." xml:space="preserve">
+    <value>Only students can enroll in courses.</value>
+  </data>
+  <data name="Nu te poți înscrie la propriul curs." xml:space="preserve">
+    <value>You cannot enroll in your own course.</value>
+  </data>
+  <data name="Ești deja înscris la acest curs." xml:space="preserve">
+    <value>You are already enrolled in this course.</value>
+  </data>
+  <data name="Nu mai sunt locuri disponibile la acest curs." xml:space="preserve">
+    <value>There are no seats left for this course.</value>
+  </data>
+  <data name="Te-ai înscris la curs." xml:space="preserve">
+    <value>You have enrolled in the course.</value>
+  </data>
+  <data name="Ești înscris la acest curs." xml:space="preserve">
+    <value>You are enrolled in this course.</value>
+  </data>
 </root>
