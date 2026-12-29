@@ -29,7 +29,7 @@
     <h1 class="h3 mb-0">@ViewData["Title"]</h1>
     @if (isOwner)
     {
-        <a class="btn btn-outline-secondary" asp-action="Index">@L["Înapoi la cursurile mele"]</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">@L["Înapoi la cursurile propuse"]</a>
     }
     else if (User.IsInRole(SeedData.AdminRole))
     {
@@ -106,7 +106,7 @@
                         }
                         @if (ViewBag.IsInWishlist == true)
                         {
-                            <a class="btn btn-outline-secondary" asp-controller="Wishlist" asp-action="Index">@L["Vezi wishlist-ul"]</a>
+                            <a class="btn btn-outline-secondary" asp-controller="Enrollments" asp-action="Index">@L["Vezi wishlist-ul"]</a>
                         }
                         else
                         {

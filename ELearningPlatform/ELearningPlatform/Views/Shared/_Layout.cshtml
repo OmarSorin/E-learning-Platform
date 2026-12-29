@@ -32,7 +32,7 @@
                         @if (User.IsInRole(SeedData.StudentRole))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Wishlist" asp-action="Index">@L["Wishlist"]</a>
+                                <a class="nav-link" asp-area="" asp-controller="Enrollments" asp-action="Index">@L["Cursurile mele"]</a>
                             </li>
                         }
                         @if (User.IsInRole(SeedData.StudentRole) && !User.IsInRole(SeedData.InstructorRole))
@@ -44,7 +44,7 @@
                         @if (User.IsInRole(SeedData.InstructorRole))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Courses" asp-action="Index">@L["Cursurile mele"]</a>
+                                <a class="nav-link" asp-area="" asp-controller="Courses" asp-action="Index">@L["Cursuri propuse"]</a>
                             </li>
                         }
                         @if (User.IsInRole(SeedData.AdminRole))

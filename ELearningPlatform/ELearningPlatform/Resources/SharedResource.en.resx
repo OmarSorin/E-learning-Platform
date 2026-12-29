@@ -732,8 +732,8 @@
   <data name="Prezentare curs" xml:space="preserve">
     <value>Course presentation</value>
   </data>
-  <data name="Înapoi la cursurile mele" xml:space="preserve">
-    <value>Back to my courses</value>
+  <data name="Înapoi la cursurile propuse" xml:space="preserve">
+    <value>Back to proposed courses</value>
   </data>
   <data name="Lecții" xml:space="preserve">
     <value>Lessons</value>
@@ -815,5 +815,14 @@
   </data>
   <data name="Cursul a fost scos din wishlist." xml:space="preserve">
     <value>The course has been removed from your wishlist.</value>
+  </data>
+  <data name="Mergi la Cursuri propuse" xml:space="preserve">
+    <value>Go to Proposed courses</value>
+  </data>
+  <data name="Nu ești înscris la niciun curs." xml:space="preserve">
+    <value>You are not enrolled in any course.</value>
+  </data>
+  <data name="Înscris la" xml:space="preserve">
+    <value>Enrolled on</value>
   </data>
 </root>

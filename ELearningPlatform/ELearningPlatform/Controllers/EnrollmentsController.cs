@@ -1,5 +1,6 @@
 using ELearningPlatform.Data;
 using ELearningPlatform.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,28 @@ namespace ELearningPlatform.Controllers
             db = context;
             _userManager = userManager;
             L = localizer;
+        }
+
+        [HttpGet]
+        [Authorize(Roles = SeedData.StudentRole)]
+        public async Task<IActionResult> Index()
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var enrollments = await db.Enrollments
+                .Include(e => e.Course)
+                .ThenInclude(c => c!.Instructor)
+                .Where(e => e.UserId == userId)
+                .OrderByDescending(e => e.EnrolledAt)
+                .ToListAsync();
+
+            ViewBag.Wishlist = await db.WishlistItems
+                .Include(w => w.Course)
+                .Where(w => w.UserId == userId)
+                .OrderByDescending(w => w.AddedAt)
+                .ToListAsync();
+
+            return View(enrollments);
         }
 
         [HttpPost]

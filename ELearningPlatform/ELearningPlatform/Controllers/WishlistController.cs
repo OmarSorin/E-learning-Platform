@@ -24,21 +24,6 @@ namespace ELearningPlatform.Controllers
             L = localizer;
         }
 
-        [HttpGet]
-        [Authorize(Roles = SeedData.StudentRole)]
-        public async Task<IActionResult> Index()
-        {
-            var userId = _userManager.GetUserId(User);
-
-            var items = await db.WishlistItems
-                .Include(w => w.Course)
-                .Where(w => w.UserId == userId)
-                .OrderByDescending(w => w.AddedAt)
-                .ToListAsync();
-
-            return View(items);
-        }
-
         [HttpPost]
         public async Task<IActionResult> New(int courseId)
         {
@@ -115,7 +100,7 @@ namespace ELearningPlatform.Controllers
 
             TempData["message"] = L["Cursul a fost scos din wishlist."].Value;
             TempData["messageType"] = "alert-success";
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", "Enrollments");
         }
     }
 }

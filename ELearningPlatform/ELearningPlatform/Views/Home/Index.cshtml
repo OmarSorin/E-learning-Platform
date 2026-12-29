@@ -22,7 +22,11 @@
     }
     else if (User.IsInRole(SeedData.InstructorRole))
     {
-        <a class="btn btn-primary btn-lg" asp-controller="Courses" asp-action="Index">@L["Mergi la Cursurile mele"]</a>
+        <a class="btn btn-primary btn-lg" asp-controller="Courses" asp-action="Index">@L["Mergi la Cursuri propuse"]</a>
+    }
+    else if (User.IsInRole(SeedData.StudentRole))
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Enrollments" asp-action="Index">@L["Mergi la Cursurile mele"]</a>
     }
 </div>
 
