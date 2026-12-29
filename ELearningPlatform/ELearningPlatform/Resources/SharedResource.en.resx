@@ -762,4 +762,10 @@
   <data name="Înapoi la catalog" xml:space="preserve">
     <value>Back to catalog</value>
   </data>
+  <data name="Înscrie-te" xml:space="preserve">
+    <value>Enroll</value>
+  </data>
+  <data name="Pentru a continua, autentifică-te sau creează un cont" xml:space="preserve">
+    <value>To continue, log in or create an account</value>
+  </data>
 </root>

@@ -80,6 +80,14 @@
                     <p class="mt-1 mb-0 text-break" style="white-space: pre-line;">@Model.Description</p>
                 </div>
 
+                @if (Model.Status == Course.StatusApproved && User.Identity?.IsAuthenticated != true)
+                {
+                    <form method="post" asp-controller="Enrollments" asp-action="New" class="mt-3">
+                        <input type="hidden" name="courseId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-primary">@L["Înscrie-te"]</button>
+                    </form>
+                }
+
                 @if (canViewModeration && !string.IsNullOrWhiteSpace(Model.AdminFeedback))
                 {
                     var feedbackAlert = Model.Status == Course.StatusRejected ? "alert-warning" : "alert-info";
