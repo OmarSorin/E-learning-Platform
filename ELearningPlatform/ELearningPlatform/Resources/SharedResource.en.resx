@@ -786,4 +786,7 @@
   <data name="Ești înscris la acest curs." xml:space="preserve">
     <value>You are enrolled in this course.</value>
   </data>
+  <data name="Locurile s-au schimbat între timp. Verifică pagina și încearcă din nou." xml:space="preserve">
+    <value>The seats have changed in the meantime. Check the page and try again.</value>
+  </data>
 </root>

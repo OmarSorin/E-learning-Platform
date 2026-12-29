@@ -84,7 +84,18 @@ namespace ELearningPlatform.Controllers
 
             db.Enrollments.Add(enrollment);
             course.AvailableSeats = course.AvailableSeats - 1;
-            await db.SaveChangesAsync();
+
+            try
+            {
+                await db.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                // altcineva s-a inscris in acelasi timp
+                TempData["message"] = L["Locurile s-au schimbat între timp. Verifică pagina și încearcă din nou."].Value;
+                TempData["messageType"] = "alert-warning";
+                return RedirectToAction("Show", "Courses", new { id = courseId });
+            }
 
             TempData["message"] = L["Te-ai înscris la curs."].Value;
             TempData["messageType"] = "alert-success";
